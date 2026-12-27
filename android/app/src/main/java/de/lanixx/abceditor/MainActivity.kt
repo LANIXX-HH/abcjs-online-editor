@@ -254,8 +254,10 @@ class MainActivity : AppCompatActivity() {
                 val pw = WebView(this@MainActivity)
                 pw.webViewClient = object : WebViewClient() {
                     override fun onPageFinished(view: WebView, url: String?) {
-                        // short pause so a chosen text font is loaded before the page is printed
-                        view.postDelayed({ startPrint(view, jobName) }, 500)
+                        // short pause so a chosen text font is loaded before the page is printed.
+                        // Not view.postDelayed(): this WebView is never attached to the screen, and Android
+                        // holds delayed tasks of a detached view until it is attached → print never started.
+                        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ startPrint(view, jobName) }, 500)
                     }
                 }
                 printWeb = pw
@@ -273,7 +275,7 @@ class MainActivity : AppCompatActivity() {
                     .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
                     .build()
             )
-            printWeb = null
+            // printWeb keeps the page alive while the print service reads it; replaced by the next print
         }
     }
 
