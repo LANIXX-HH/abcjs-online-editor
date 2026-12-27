@@ -63,19 +63,25 @@ jobs:
           pip install --quiet markdown
           python3 android/build_docs.py README.md android/app/src/main/assets/docs.html
 
-      - name: Bundle soundfonts – piano, choir, church organ (offline audio + MP3)
+      - name: Bundle soundfonts (offline audio + MP3)
         run: |
           set -e
           ASSETS=android/app/src/main/assets
-          # Grab just the grand-piano mp3 notes (abcjs soundfont format)
+          # = INSTRUMENTS in index.html (pianos, bells, choir, organ)
+          INSTR="acoustic_grand_piano bright_acoustic_piano electric_piano_1 honkytonk_piano harpsichord"
+          INSTR="$INSTR celesta glockenspiel music_box vibraphone tubular_bells choir_aahs church_organ"
           git clone --depth 1 --filter=blob:none --sparse \
             https://github.com/paulrosen/midi-js-soundfonts sf
-          INSTR="acoustic_grand_piano-mp3 choir_aahs-mp3 church_organ-mp3"   # = INSTRUMENTS in index.html
-          git -C sf sparse-checkout set $(for i in $INSTR; do echo abcjs/$i; done)
+          git -C sf sparse-checkout set $(for i in $INSTR; do echo abcjs/$i-mp3; done)
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           mkdir -p "$ASSETS/soundfont"
+          # Re-encode to mono 64 kbit/s: about half the size, plenty for practising
           for i in $INSTR; do
-            cp -r "sf/abcjs/$i" "$ASSETS/soundfont/"
-            echo "$i: $(ls "$ASSETS/soundfont/$i" | wc -l) files"
+            mkdir -p "$ASSETS/soundfont/$i-mp3"
+            for f in sf/abcjs/$i-mp3/*.mp3; do
+              ffmpeg -v error -y -i "$f" -ac 1 -b:a 64k "$ASSETS/soundfont/$i-mp3/$(basename "$f")"
+            done
+            echo "$i: $(ls "$ASSETS/soundfont/$i-mp3" | wc -l) files, $(du -sh "$ASSETS/soundfont/$i-mp3" | cut -f1)"
           done
           rm -rf sf
 

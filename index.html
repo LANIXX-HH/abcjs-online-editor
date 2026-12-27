@@ -157,6 +157,7 @@ button{font-family:inherit}
 /* chosen text font: score text (lyrics, title …; note heads are drawn, unaffected) and the text fields */
 body.custom-font :is(#paper,#lyrOff,.font-scope) svg :is(text,tspan){font-family:var(--score-font)!important}
 body.custom-font :is(#fTitle,#fComposer,#abcTa,#abcMirror,#paper input){font-family:var(--score-font)!important}
+.ins-sel{display:flex;gap:6px}.ins-sel select:first-child{flex:1 1 auto;min-width:0}.ins-sel select[data-vol]{flex:0 0 auto;width:auto}
 #abcMirror mark{background:rgba(224,40,30,.35);color:transparent;border-radius:2px}
 .mact{display:flex;gap:6px;flex-wrap:wrap;margin:0 12px 14px}
 .mact button{border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:12px;font-weight:600;padding:6px 10px;cursor:pointer}
@@ -431,7 +432,7 @@ const $=id=>document.getElementById(id);
 
 /* ================= i18n ================= */
 const I18N={
-  de:{'kc.all':'Ganzes Stück','kc.from':'Ab Takt','kc.only':'Nur Takt','b.savefile':'💾 Speichern','bar.label':'Takt','bar.quarters':'Viertel','m.font':'Schrift','m.font.std':'Standard','m.sound':'Klang','m.instr':'Instrument','m.instr.piano':'Klavier','m.instr.choir':'Chor („Aah“)','m.instr.organ':'Kirchenorgel','b.open':'📂 Datei öffnen','open.pick':'Welches Stück?','open.err':'Datei konnte nicht gelesen werden','m.help':'📖 Anleitung','m.helpTitle':'Anleitung','m.github':'Projekt auf GitHub','m.glory':'Zur Ehre Gottes geschaffen','m.edit':'Bearbeiten','m.drag':'Noten ziehen (Tonhöhe per Finger/Maus ändern)','kc.title':'Tonart wählen','kc.ok':'Übernehmen','kc.cancel':'Abbrechen','kc.acc0':'keine Vorzeichen','tb.lyrics':'Text','ly.add':'＋ Text','ly.free':'Freitext unter dem Stück','ly.addFree':'＋ Freitext','ly.notes':'Noten','ly.syl':'Silben','ly.under':'Text unter','ly.verse':'Zeile','ly.hint':'Silben mit - trennen, _ hält eine Silbe, * überspringt eine Note, | springt zum nächsten Takt','tb.menu':'☰ Menü','m.settings':'Einstellungen','m.song':'Lied-Info','m.title':'Titel','m.composer':'Komponist','m.meter':'Taktart','m.tempo':'Tempo (BPM)','m.unit':'Einheitslänge (L:)',
+  de:{'m.instr.bright':'Helles Klavier','m.instr.epiano':'E-Piano','m.instr.honky':'Honky-Tonk-Klavier','m.instr.harpsi':'Cembalo','m.instr.celesta':'Celesta','m.instr.glock':'Glockenspiel','m.instr.musicbox':'Spieluhr','m.instr.vibes':'Vibraphon','m.instr.tubular':'Röhrenglocken','m.vol':'Lautstärke','m.vol.mute':'Stumm','m.vol.soft':'Leise','m.vol.normal':'Normal','m.vol.loud':'Laut','kc.all':'Ganzes Stück','kc.from':'Ab Takt','kc.only':'Nur Takt','b.savefile':'💾 Speichern','bar.label':'Takt','bar.quarters':'Viertel','m.font':'Schrift','m.font.std':'Standard','m.sound':'Klang','m.instr':'Instrument','m.instr.piano':'Klavier (Flügel)','m.instr.choir':'Chor („Aah“)','m.instr.organ':'Kirchenorgel','b.open':'📂 Datei öffnen','open.pick':'Welches Stück?','open.err':'Datei konnte nicht gelesen werden','m.help':'📖 Anleitung','m.helpTitle':'Anleitung','m.github':'Projekt auf GitHub','m.glory':'Zur Ehre Gottes geschaffen','m.edit':'Bearbeiten','m.drag':'Noten ziehen (Tonhöhe per Finger/Maus ändern)','kc.title':'Tonart wählen','kc.ok':'Übernehmen','kc.cancel':'Abbrechen','kc.acc0':'keine Vorzeichen','tb.lyrics':'Text','ly.add':'＋ Text','ly.free':'Freitext unter dem Stück','ly.addFree':'＋ Freitext','ly.notes':'Noten','ly.syl':'Silben','ly.under':'Text unter','ly.verse':'Zeile','ly.hint':'Silben mit - trennen, _ hält eine Silbe, * überspringt eine Note, | springt zum nächsten Takt','tb.menu':'☰ Menü','m.settings':'Einstellungen','m.song':'Lied-Info','m.title':'Titel','m.composer':'Komponist','m.meter':'Taktart','m.tempo':'Tempo (BPM)','m.unit':'Einheitslänge (L:)',
     'opt.none':'— Keine —','meter.44':'4/4 – Vier Viertel','meter.34':'3/4 – Walzer','meter.24':'2/4 – Marsch','meter.68':'6/8 – Jig','meter.C':'C – Common time',
     'unit.8':'1/8 – Achtel','unit.4':'1/4 – Viertel','unit.2':'1/2 – Halbe','unit.1':'1 – Ganze',
     'm.voices':'Stimmen','m.mode':'Modus','m.single':'Einstimmig','m.multi':'Mehrstimmig (SATB)','m.vcount':'Anzahl Stimmen',
@@ -446,7 +447,7 @@ const I18N={
     'sym.newline':'⏎ Neue Zeile','sym.repstart':'|: Wdh. auf','sym.repend':':| Wdh. zu',
     'len.whole':'𝅝 Ganze','len.half':'𝅗𝅥 Halbe','len.quarter':'♩ Viertel','len.eighth':'♪ Achtel','len.sixteenth':'𝅘𝅥𝅯 Sechzehntel',
     'v.voice':'Stimme','saved.empty':'Noch nichts gespeichert.'},
-  en:{'kc.all':'Whole piece','kc.from':'From bar','kc.only':'Only bar','b.savefile':'💾 Save','bar.label':'Bar','bar.quarters':'quarters','m.font':'Font','m.font.std':'Default','m.sound':'Sound','m.instr':'Instrument','m.instr.piano':'Piano','m.instr.choir':'Choir (“Aah”)','m.instr.organ':'Church organ','b.open':'📂 Open file','open.pick':'Which tune?','open.err':'Could not read the file','m.help':'📖 User guide','m.helpTitle':'User guide','m.github':'Project on GitHub','m.glory':'Created to the Glory of God','m.edit':'Editing','m.drag':'Drag notes (change pitch with finger/mouse)','kc.title':'Choose key','kc.ok':'Apply','kc.cancel':'Cancel','kc.acc0':'no accidentals','tb.lyrics':'Lyrics','ly.add':'＋ Lyrics','ly.free':'Free text below the tune','ly.addFree':'＋ Free text','ly.notes':'notes','ly.syl':'syllables','ly.under':'Text under','ly.verse':'Line','ly.hint':'Split syllables with -, _ holds a syllable, * skips a note, | jumps to the next bar','tb.menu':'☰ Menu','m.settings':'Settings','m.song':'Song info','m.title':'Title','m.composer':'Composer','m.meter':'Meter','m.tempo':'Tempo (BPM)','m.unit':'Unit length (L:)',
+  en:{'m.instr.bright':'Bright piano','m.instr.epiano':'Electric piano','m.instr.honky':'Honky-tonk piano','m.instr.harpsi':'Harpsichord','m.instr.celesta':'Celesta','m.instr.glock':'Glockenspiel','m.instr.musicbox':'Music box','m.instr.vibes':'Vibraphone','m.instr.tubular':'Tubular bells','m.vol':'Volume','m.vol.mute':'Mute','m.vol.soft':'Soft','m.vol.normal':'Normal','m.vol.loud':'Loud','kc.all':'Whole piece','kc.from':'From bar','kc.only':'Only bar','b.savefile':'💾 Save','bar.label':'Bar','bar.quarters':'quarters','m.font':'Font','m.font.std':'Default','m.sound':'Sound','m.instr':'Instrument','m.instr.piano':'Grand piano','m.instr.choir':'Choir (“Aah”)','m.instr.organ':'Church organ','b.open':'📂 Open file','open.pick':'Which tune?','open.err':'Could not read the file','m.help':'📖 User guide','m.helpTitle':'User guide','m.github':'Project on GitHub','m.glory':'Created to the Glory of God','m.edit':'Editing','m.drag':'Drag notes (change pitch with finger/mouse)','kc.title':'Choose key','kc.ok':'Apply','kc.cancel':'Cancel','kc.acc0':'no accidentals','tb.lyrics':'Lyrics','ly.add':'＋ Lyrics','ly.free':'Free text below the tune','ly.addFree':'＋ Free text','ly.notes':'notes','ly.syl':'syllables','ly.under':'Text under','ly.verse':'Line','ly.hint':'Split syllables with -, _ holds a syllable, * skips a note, | jumps to the next bar','tb.menu':'☰ Menu','m.settings':'Settings','m.song':'Song info','m.title':'Title','m.composer':'Composer','m.meter':'Meter','m.tempo':'Tempo (BPM)','m.unit':'Unit length (L:)',
     'opt.none':'— None —','meter.44':'4/4 – Common','meter.34':'3/4 – Waltz','meter.24':'2/4 – March','meter.68':'6/8 – Jig','meter.C':'C – Common time',
     'unit.8':'1/8 – Eighth','unit.4':'1/4 – Quarter','unit.2':'1/2 – Half','unit.1':'1 – Whole',
     'm.voices':'Voices','m.mode':'Mode','m.single':'Single voice','m.multi':'Multi-voice (SATB)','m.vcount':'Number of voices',
@@ -461,7 +462,7 @@ const I18N={
     'sym.newline':'⏎ New line','sym.repstart':'|: Repeat start','sym.repend':':| Repeat end',
     'len.whole':'𝅝 Whole','len.half':'𝅗𝅥 Half','len.quarter':'♩ Quarter','len.eighth':'♪ Eighth','len.sixteenth':'𝅘𝅥𝅯 Sixteenth',
     'v.voice':'Voice','saved.empty':'Nothing saved yet.'},
-  ru:{'kc.all':'Всё произведение','kc.from':'С такта','kc.only':'Только такт','b.savefile':'💾 Сохранить','bar.label':'Такт','bar.quarters':'четвертей','m.font':'Шрифт','m.font.std':'Стандарт','m.sound':'Звук','m.instr':'Инструмент','m.instr.piano':'Фортепиано','m.instr.choir':'Хор («А-а»)','m.instr.organ':'Церковный орган','b.open':'📂 Открыть файл','open.pick':'Какую мелодию?','open.err':'Не удалось прочитать файл','m.help':'📖 Инструкция','m.helpTitle':'Инструкция','m.github':'Проект на GitHub','m.glory':'Создано во Славу Божию','m.edit':'Редактирование','m.drag':'Перетаскивать ноты (менять высоту пальцем/мышью)','kc.title':'Выбор тональности','kc.ok':'Применить','kc.cancel':'Отмена','kc.acc0':'без знаков','tb.lyrics':'Текст','ly.add':'＋ Текст','ly.free':'Свободный текст под песней','ly.addFree':'＋ Свободный текст','ly.notes':'нот','ly.syl':'слогов','ly.under':'Текст под','ly.verse':'Строка','ly.hint':'Слоги через -, _ тянет слог, * пропускает ноту, | переход к следующему такту','tb.menu':'☰ Меню','m.settings':'Настройки','m.song':'О песне','m.title':'Название','m.composer':'Композитор','m.meter':'Размер','m.tempo':'Темп (BPM)','m.unit':'Базовая длит. (L:)',
+  ru:{'m.instr.bright':'Яркое фортепиано','m.instr.epiano':'Электропиано','m.instr.honky':'Хонки-тонк','m.instr.harpsi':'Клавесин','m.instr.celesta':'Челеста','m.instr.glock':'Колокольчики','m.instr.musicbox':'Музыкальная шкатулка','m.instr.vibes':'Вибрафон','m.instr.tubular':'Колокола','m.vol':'Громкость','m.vol.mute':'Без звука','m.vol.soft':'Тихо','m.vol.normal':'Обычно','m.vol.loud':'Громко','kc.all':'Всё произведение','kc.from':'С такта','kc.only':'Только такт','b.savefile':'💾 Сохранить','bar.label':'Такт','bar.quarters':'четвертей','m.font':'Шрифт','m.font.std':'Стандарт','m.sound':'Звук','m.instr':'Инструмент','m.instr.piano':'Фортепиано','m.instr.choir':'Хор («А-а»)','m.instr.organ':'Церковный орган','b.open':'📂 Открыть файл','open.pick':'Какую мелодию?','open.err':'Не удалось прочитать файл','m.help':'📖 Инструкция','m.helpTitle':'Инструкция','m.github':'Проект на GitHub','m.glory':'Создано во Славу Божию','m.edit':'Редактирование','m.drag':'Перетаскивать ноты (менять высоту пальцем/мышью)','kc.title':'Выбор тональности','kc.ok':'Применить','kc.cancel':'Отмена','kc.acc0':'без знаков','tb.lyrics':'Текст','ly.add':'＋ Текст','ly.free':'Свободный текст под песней','ly.addFree':'＋ Свободный текст','ly.notes':'нот','ly.syl':'слогов','ly.under':'Текст под','ly.verse':'Строка','ly.hint':'Слоги через -, _ тянет слог, * пропускает ноту, | переход к следующему такту','tb.menu':'☰ Меню','m.settings':'Настройки','m.song':'О песне','m.title':'Название','m.composer':'Композитор','m.meter':'Размер','m.tempo':'Темп (BPM)','m.unit':'Базовая длит. (L:)',
     'opt.none':'— Нет —','meter.44':'4/4 – Четыре четверти','meter.34':'3/4 – Вальс','meter.24':'2/4 – Марш','meter.68':'6/8 – Джига','meter.C':'C – Common time',
     'unit.8':'1/8 – Восьмая','unit.4':'1/4 – Четверть','unit.2':'1/2 – Половинная','unit.1':'1 – Целая',
     'm.voices':'Голоса','m.mode':'Режим','m.single':'Один голос','m.multi':'Многоголосие (SATB)','m.vcount':'Число голосов',
@@ -1411,8 +1412,9 @@ function buildInstrRows(){
   for(let vi=0; vi<n; vi++){
     const v=state.voices[vi], row=document.createElement('div'); row.className='mrow';
     const label = n===1 ? t('m.instr') : (t('v.voice')+' '+(vi+1)+(v&&v.name?' · '+v.name:''));
-    row.innerHTML='<label'+(n>1?' style="color:'+VOICE_COLORS[vi]+';font-weight:700"':'')+'></label><select data-ins="'+vi+'">'+
-      Object.keys(INSTRUMENTS).map(k=>'<option value="'+k+'"'+(instruments[vi]===k?' selected':'')+'>'+t('m.instr.'+k)+'</option>').join('')+'</select>';
+    row.innerHTML='<label'+(n>1?' style="color:'+VOICE_COLORS[vi]+';font-weight:700"':'')+'></label><div class="ins-sel"><select data-ins="'+vi+'">'+
+      Object.keys(INSTRUMENTS).map(k=>'<option value="'+k+'"'+(instruments[vi]===k?' selected':'')+'>'+t('m.instr.'+k)+'</option>').join('')+'</select>'+
+      (n>1? '<select data-vol="'+vi+'" title="'+t('m.vol')+'">'+Object.keys(VOLUMES).map(k=>'<option value="'+k+'"'+(volumes[vi]===k?' selected':'')+'>'+t('m.vol.'+k)+'</option>').join('')+'</select>' : '')+'</div>';
     row.querySelector('label').textContent=label;
     box.appendChild(row);
   }
@@ -1421,6 +1423,7 @@ function buildInstrRows(){
     if(n===1) instruments=[sel.value,sel.value,sel.value,sel.value];   // single voice: one choice for all
     saveInstruments(); setupPlayer();
   });
+  box.querySelectorAll('[data-vol]').forEach(sel=>sel.onchange=()=>{ volumes[+sel.dataset.vol]=sel.value; saveVolumes(); setupPlayer(); });
 }
 function buildVoiceEditors(){
   buildInstrRows();
@@ -1598,7 +1601,16 @@ function stopMic(){
 const SOUNDFONT_URL=(typeof AndroidExport!=='undefined')?'soundfont/':'https://paulrosen.github.io/midi-js-soundfonts/abcjs/';
 const SOUNDFONT_VOL=0.4;
 // Instrument for ▶︎, click sound and MP3 (General-MIDI program; the app bundles exactly these three)
-const INSTRUMENTS={piano:0, choir:52, organ:19};   // acoustic_grand_piano, choir_aahs, church_organ
+// General-MIDI programs; the app bundles exactly these (android.yml: INSTR)
+const INSTRUMENTS={
+  piano:0, bright:1, epiano:4, honky:3, harpsi:6,          // acoustic_grand / bright_acoustic / electric_piano_1 / honkytonk / harpsichord
+  celesta:8, glock:9, musicbox:10, vibes:11, tubular:14,   // celesta / glockenspiel / music_box / vibraphone / tubular_bells
+  choir:52, organ:19 };                                    // choir_aahs / church_organ
+// volume per voice – to bring out one voice for practising (playback and MP3)
+const VOLUMES={mute:0, soft:0.35, normal:1, loud:1.45};
+let volumes=(()=>{ let a=null; try{ a=JSON.parse(localStorage.getItem('abcVolumes')||'null'); }catch(e){}
+  return [0,1,2,3].map(i=>(Array.isArray(a)&&VOLUMES[a[i]]!=null)?a[i]:'normal'); })();
+function saveVolumes(){ try{ localStorage.setItem('abcVolumes',JSON.stringify(volumes)); }catch(e){} }
 // one instrument per voice (index = voice 1..4), kept on this device
 let instruments=(()=>{ let a=null;
   try{ a=JSON.parse(localStorage.getItem('abcInstruments')||'null'); }catch(e){}
@@ -1606,7 +1618,14 @@ let instruments=(()=>{ let a=null;
   return [0,1,2,3].map(i=>INSTRUMENTS[a[i]]!=null?a[i]:'piano'); })();
 function saveInstruments(){ try{ localStorage.setItem('abcInstruments',JSON.stringify(instruments)); }catch(e){} }
 const progOf=vi=>INSTRUMENTS[instruments[state.voiceMode==='single'?0:vi]||'piano'];
-const synthOpts=()=>({soundFontUrl:SOUNDFONT_URL, soundFontVolumeMultiplier:SOUNDFONT_VOL});
+const synthOpts=()=>({soundFontUrl:SOUNDFONT_URL, soundFontVolumeMultiplier:SOUNDFONT_VOL,
+  // abcjs hands over the notes per track (= voice) before making the sound: scale or drop them
+  sequenceCallback:tracks=>{
+    if(state.voiceMode==='single') return;
+    tracks.forEach((tr,ti)=>{ const f=VOLUMES[volumes[ti]||'normal']; if(f===1||f==null) return;
+      if(f===0){ tr.length=0; return; }
+      tr.forEach(n=>{ n.volume=Math.max(1,Math.min(127,Math.round(n.volume*f))); }); });
+  }});
 // Per-voice instrument for abcjs' synth without touching the ABC text: put a "%%MIDI program n"
 // element at the start of each voice in the parsed tune (the score is already drawn; only audio reads it).
 // Repeats: abcjs plays the second pass in whatever key was last set (e.g. a [K:] inside the repeated

@@ -107,7 +107,7 @@ Erneut **Text** antippen kehrt zur Noteneingabe zurück.
 | **Stimmen** | Ein-/Mehrstimmig, Anzahl, Bündelung, Name und Schlüssel je Stimme |
 | **Bearbeiten** | Noten ziehen ein/aus |
 | **Mikrofon** | Stimmlage, Empfindlichkeit, Reaktion, Glättung, nur Töne der Tonart, Stimmung ausgleichen, Rauschunterdrückung |
-| **Klang** | Instrument **pro Stimme** für Abspielen, Antippen und MP3: Klavier, Chor („Aah“), Kirchenorgel. Gilt auf diesem Gerät, der ABC-Code bleibt unverändert (Chor/Orgel: die obersten 11 Klaviertasten bleiben stumm) |
+| **Klang** | Pro Stimme **Instrument** – Klavier (Flügel), helles Klavier, E-Piano, Honky-Tonk, Cembalo, Celesta, Glockenspiel, Spieluhr, Vibraphon, Röhrenglocken, Chor („Aah“), Kirchenorgel – und **Lautstärke** (Stumm, Leise, Normal, Laut), um eine Stimme zum Üben hervorzuheben. Gilt für Abspielen und MP3, auf diesem Gerät; der ABC-Code bleibt unverändert. Chor/Orgel: die obersten Klaviertasten bleiben stumm |
 | **Darstellung** | Notenschlüssel (einstimmig), **Schrift** für Titel, Liedtext und Texte im Notenbild (Standard, EB Garamond, Lora, Merriweather, Roboto, Lato, Nunito, Dancing Script, Caveat, Kirchenslawisch „Ponomar“) – gilt auch für Druck und ABC-Code, Transponieren – ändert nur die Anzeige und den Druck, nicht die Noten |
 | **Export** | siehe unten |
 | **Vorlagen** | C-Dur Tonleiter, Hänschen Klein, Walzer, SATB-Beispiel |
