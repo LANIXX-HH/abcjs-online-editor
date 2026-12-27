@@ -415,7 +415,8 @@ body.custom-font :is(#fTitle,#fComposer,#abcTa,#abcMirror,#paper input){font-fam
       <div class="kc-name" id="kcName"></div>
       <div class="kc-acc" id="kcAcc"></div>
     </div>
-    <div class="kc-act"><button id="kcCancel" data-i18n="kc.cancel">Abbrechen</button><button id="kcOk" class="kc-ok" data-i18n="kc.ok">Übernehmen</button></div>
+    <div class="kc-act"><button id="kcCancel" data-i18n="kc.cancel">Abbrechen</button><button id="kcOk" class="kc-ok" data-i18n="kc.all">Ganzes Stück</button></div>
+    <div class="kc-act" id="kcBarAct"><button id="kcFrom" class="kc-ok"></button><button id="kcOnly" class="kc-ok"></button></div>
   </div>
 </div>
 <!-- symbol popover -->
@@ -430,7 +431,7 @@ const $=id=>document.getElementById(id);
 
 /* ================= i18n ================= */
 const I18N={
-  de:{'b.savefile':'💾 Speichern','bar.label':'Takt','bar.quarters':'Viertel','m.font':'Schrift','m.font.std':'Standard','m.sound':'Klang','m.instr':'Instrument','m.instr.piano':'Klavier','m.instr.choir':'Chor („Aah“)','m.instr.organ':'Kirchenorgel','b.open':'📂 Datei öffnen','open.pick':'Welches Stück?','open.err':'Datei konnte nicht gelesen werden','m.help':'📖 Anleitung','m.helpTitle':'Anleitung','m.github':'Projekt auf GitHub','m.glory':'Zur Ehre Gottes geschaffen','m.edit':'Bearbeiten','m.drag':'Noten ziehen (Tonhöhe per Finger/Maus ändern)','kc.title':'Tonart wählen','kc.ok':'Übernehmen','kc.cancel':'Abbrechen','kc.acc0':'keine Vorzeichen','tb.lyrics':'Text','ly.add':'＋ Text','ly.free':'Freitext unter dem Stück','ly.addFree':'＋ Freitext','ly.notes':'Noten','ly.syl':'Silben','ly.under':'Text unter','ly.verse':'Zeile','ly.hint':'Silben mit - trennen, _ hält eine Silbe, * überspringt eine Note, | springt zum nächsten Takt','tb.menu':'☰ Menü','m.settings':'Einstellungen','m.song':'Lied-Info','m.title':'Titel','m.composer':'Komponist','m.meter':'Taktart','m.tempo':'Tempo (BPM)','m.unit':'Einheitslänge (L:)',
+  de:{'kc.all':'Ganzes Stück','kc.from':'Ab Takt','kc.only':'Nur Takt','b.savefile':'💾 Speichern','bar.label':'Takt','bar.quarters':'Viertel','m.font':'Schrift','m.font.std':'Standard','m.sound':'Klang','m.instr':'Instrument','m.instr.piano':'Klavier','m.instr.choir':'Chor („Aah“)','m.instr.organ':'Kirchenorgel','b.open':'📂 Datei öffnen','open.pick':'Welches Stück?','open.err':'Datei konnte nicht gelesen werden','m.help':'📖 Anleitung','m.helpTitle':'Anleitung','m.github':'Projekt auf GitHub','m.glory':'Zur Ehre Gottes geschaffen','m.edit':'Bearbeiten','m.drag':'Noten ziehen (Tonhöhe per Finger/Maus ändern)','kc.title':'Tonart wählen','kc.ok':'Übernehmen','kc.cancel':'Abbrechen','kc.acc0':'keine Vorzeichen','tb.lyrics':'Text','ly.add':'＋ Text','ly.free':'Freitext unter dem Stück','ly.addFree':'＋ Freitext','ly.notes':'Noten','ly.syl':'Silben','ly.under':'Text unter','ly.verse':'Zeile','ly.hint':'Silben mit - trennen, _ hält eine Silbe, * überspringt eine Note, | springt zum nächsten Takt','tb.menu':'☰ Menü','m.settings':'Einstellungen','m.song':'Lied-Info','m.title':'Titel','m.composer':'Komponist','m.meter':'Taktart','m.tempo':'Tempo (BPM)','m.unit':'Einheitslänge (L:)',
     'opt.none':'— Keine —','meter.44':'4/4 – Vier Viertel','meter.34':'3/4 – Walzer','meter.24':'2/4 – Marsch','meter.68':'6/8 – Jig','meter.C':'C – Common time',
     'unit.8':'1/8 – Achtel','unit.4':'1/4 – Viertel','unit.2':'1/2 – Halbe','unit.1':'1 – Ganze',
     'm.voices':'Stimmen','m.mode':'Modus','m.single':'Einstimmig','m.multi':'Mehrstimmig (SATB)','m.vcount':'Anzahl Stimmen',
@@ -445,7 +446,7 @@ const I18N={
     'sym.newline':'⏎ Neue Zeile','sym.repstart':'|: Wdh. auf','sym.repend':':| Wdh. zu',
     'len.whole':'𝅝 Ganze','len.half':'𝅗𝅥 Halbe','len.quarter':'♩ Viertel','len.eighth':'♪ Achtel','len.sixteenth':'𝅘𝅥𝅯 Sechzehntel',
     'v.voice':'Stimme','saved.empty':'Noch nichts gespeichert.'},
-  en:{'b.savefile':'💾 Save','bar.label':'Bar','bar.quarters':'quarters','m.font':'Font','m.font.std':'Default','m.sound':'Sound','m.instr':'Instrument','m.instr.piano':'Piano','m.instr.choir':'Choir (“Aah”)','m.instr.organ':'Church organ','b.open':'📂 Open file','open.pick':'Which tune?','open.err':'Could not read the file','m.help':'📖 User guide','m.helpTitle':'User guide','m.github':'Project on GitHub','m.glory':'Created to the Glory of God','m.edit':'Editing','m.drag':'Drag notes (change pitch with finger/mouse)','kc.title':'Choose key','kc.ok':'Apply','kc.cancel':'Cancel','kc.acc0':'no accidentals','tb.lyrics':'Lyrics','ly.add':'＋ Lyrics','ly.free':'Free text below the tune','ly.addFree':'＋ Free text','ly.notes':'notes','ly.syl':'syllables','ly.under':'Text under','ly.verse':'Line','ly.hint':'Split syllables with -, _ holds a syllable, * skips a note, | jumps to the next bar','tb.menu':'☰ Menu','m.settings':'Settings','m.song':'Song info','m.title':'Title','m.composer':'Composer','m.meter':'Meter','m.tempo':'Tempo (BPM)','m.unit':'Unit length (L:)',
+  en:{'kc.all':'Whole piece','kc.from':'From bar','kc.only':'Only bar','b.savefile':'💾 Save','bar.label':'Bar','bar.quarters':'quarters','m.font':'Font','m.font.std':'Default','m.sound':'Sound','m.instr':'Instrument','m.instr.piano':'Piano','m.instr.choir':'Choir (“Aah”)','m.instr.organ':'Church organ','b.open':'📂 Open file','open.pick':'Which tune?','open.err':'Could not read the file','m.help':'📖 User guide','m.helpTitle':'User guide','m.github':'Project on GitHub','m.glory':'Created to the Glory of God','m.edit':'Editing','m.drag':'Drag notes (change pitch with finger/mouse)','kc.title':'Choose key','kc.ok':'Apply','kc.cancel':'Cancel','kc.acc0':'no accidentals','tb.lyrics':'Lyrics','ly.add':'＋ Lyrics','ly.free':'Free text below the tune','ly.addFree':'＋ Free text','ly.notes':'notes','ly.syl':'syllables','ly.under':'Text under','ly.verse':'Line','ly.hint':'Split syllables with -, _ holds a syllable, * skips a note, | jumps to the next bar','tb.menu':'☰ Menu','m.settings':'Settings','m.song':'Song info','m.title':'Title','m.composer':'Composer','m.meter':'Meter','m.tempo':'Tempo (BPM)','m.unit':'Unit length (L:)',
     'opt.none':'— None —','meter.44':'4/4 – Common','meter.34':'3/4 – Waltz','meter.24':'2/4 – March','meter.68':'6/8 – Jig','meter.C':'C – Common time',
     'unit.8':'1/8 – Eighth','unit.4':'1/4 – Quarter','unit.2':'1/2 – Half','unit.1':'1 – Whole',
     'm.voices':'Voices','m.mode':'Mode','m.single':'Single voice','m.multi':'Multi-voice (SATB)','m.vcount':'Number of voices',
@@ -460,7 +461,7 @@ const I18N={
     'sym.newline':'⏎ New line','sym.repstart':'|: Repeat start','sym.repend':':| Repeat end',
     'len.whole':'𝅝 Whole','len.half':'𝅗𝅥 Half','len.quarter':'♩ Quarter','len.eighth':'♪ Eighth','len.sixteenth':'𝅘𝅥𝅯 Sixteenth',
     'v.voice':'Voice','saved.empty':'Nothing saved yet.'},
-  ru:{'b.savefile':'💾 Сохранить','bar.label':'Такт','bar.quarters':'четвертей','m.font':'Шрифт','m.font.std':'Стандарт','m.sound':'Звук','m.instr':'Инструмент','m.instr.piano':'Фортепиано','m.instr.choir':'Хор («А-а»)','m.instr.organ':'Церковный орган','b.open':'📂 Открыть файл','open.pick':'Какую мелодию?','open.err':'Не удалось прочитать файл','m.help':'📖 Инструкция','m.helpTitle':'Инструкция','m.github':'Проект на GitHub','m.glory':'Создано во Славу Божию','m.edit':'Редактирование','m.drag':'Перетаскивать ноты (менять высоту пальцем/мышью)','kc.title':'Выбор тональности','kc.ok':'Применить','kc.cancel':'Отмена','kc.acc0':'без знаков','tb.lyrics':'Текст','ly.add':'＋ Текст','ly.free':'Свободный текст под песней','ly.addFree':'＋ Свободный текст','ly.notes':'нот','ly.syl':'слогов','ly.under':'Текст под','ly.verse':'Строка','ly.hint':'Слоги через -, _ тянет слог, * пропускает ноту, | переход к следующему такту','tb.menu':'☰ Меню','m.settings':'Настройки','m.song':'О песне','m.title':'Название','m.composer':'Композитор','m.meter':'Размер','m.tempo':'Темп (BPM)','m.unit':'Базовая длит. (L:)',
+  ru:{'kc.all':'Всё произведение','kc.from':'С такта','kc.only':'Только такт','b.savefile':'💾 Сохранить','bar.label':'Такт','bar.quarters':'четвертей','m.font':'Шрифт','m.font.std':'Стандарт','m.sound':'Звук','m.instr':'Инструмент','m.instr.piano':'Фортепиано','m.instr.choir':'Хор («А-а»)','m.instr.organ':'Церковный орган','b.open':'📂 Открыть файл','open.pick':'Какую мелодию?','open.err':'Не удалось прочитать файл','m.help':'📖 Инструкция','m.helpTitle':'Инструкция','m.github':'Проект на GitHub','m.glory':'Создано во Славу Божию','m.edit':'Редактирование','m.drag':'Перетаскивать ноты (менять высоту пальцем/мышью)','kc.title':'Выбор тональности','kc.ok':'Применить','kc.cancel':'Отмена','kc.acc0':'без знаков','tb.lyrics':'Текст','ly.add':'＋ Текст','ly.free':'Свободный текст под песней','ly.addFree':'＋ Свободный текст','ly.notes':'нот','ly.syl':'слогов','ly.under':'Текст под','ly.verse':'Строка','ly.hint':'Слоги через -, _ тянет слог, * пропускает ноту, | переход к следующему такту','tb.menu':'☰ Меню','m.settings':'Настройки','m.song':'О песне','m.title':'Название','m.composer':'Композитор','m.meter':'Размер','m.tempo':'Темп (BPM)','m.unit':'Базовая длит. (L:)',
     'opt.none':'— Нет —','meter.44':'4/4 – Четыре четверти','meter.34':'3/4 – Вальс','meter.24':'2/4 – Марш','meter.68':'6/8 – Джига','meter.C':'C – Common time',
     'unit.8':'1/8 – Восьмая','unit.4':'1/4 – Четверть','unit.2':'1/2 – Половинная','unit.1':'1 – Целая',
     'm.voices':'Голоса','m.mode':'Режим','m.single':'Один голос','m.multi':'Многоголосие (SATB)','m.vcount':'Число голосов',
@@ -708,6 +709,7 @@ function loadAbc(abc, opts){
       for(const cand of [prev,'pairs','sa','single']){ state.grouping=cand; if(norm(scoreSpec(nAct))===norm(sp)){ g=cand; break; } } }
     state.grouping=g;
     state.doc={head,layout,loaded:{T:fileT,C:fileC,M:fileM,L:fileL,Q:fileQ,key:keyAbc(state.key),clef0:state.voices[0].clef,grouping:state.grouping}};
+    recomputeMidi(); shownKey={...state.key};
     state.activeVoice = (opts.quiet && prevActive<nActive()) ? prevActive : 0;   // automatic take-over keeps the voice
     $('fVoiceMode').value=state.voiceMode; $('fVoiceCount').value=String(state.voiceCount); $('fGroup').value=state.grouping;
     setKeyBtn();
@@ -819,7 +821,64 @@ function parseLen(suf){               // abc length suffix → multiplier of L:
   const n=parseInt(suf); return isNaN(n)?1:n;
 }
 function durSuffix(mult){ return fracSuffix(mult); }
-function noteStr(midi,mult){ const pc=((midi%12)+12)%12, info=KM.map[pc]; return abcToken(info.letter,info.acc,KM.sig,midi)+durSuffix(mult); }
+function noteStr(midi,mult,km){ km=km||KM; const pc=((midi%12)+12)%12, info=km.map[pc]; return abcToken(info.letter,info.acc,km.sig,midi)+durSuffix(mult); }
+// pitch of a written note token in a key signature
+function noteMidi(t,sig){
+  const m=t.match(/^(\^\^|__|\^|_|=)?([A-Ga-g])([,']*)/); if(!m) return null;
+  const accCh=m[1]||'', L=m[2], letter=L.toUpperCase();
+  const acc = accCh==='^'?1:accCh==='_'?-1:accCh==='='?0:accCh==='^^'?2:accCh==='__'?-2:(sig[letter]!==undefined?sig[letter]:0);
+  let o=(L===L.toLowerCase())?5:4; for(const ch of (m[3]||'')){ if(ch===',')o--; else if(ch==="'")o++; }
+  return 12*(o+1)+NAT[letter]+acc;
+}
+/* key changes inside the piece: per voice the token index from which a key applies.
+   Sources: inline [K:…] in the voice (applies after it) and K: lines in the body (all voices). */
+const KEY_RE=/^\[K:\s*([^\]\s]+)/;
+function voiceKeyMarks(){
+  const marks=[[],[],[],[]], d=state.doc; if(!d) return marks;
+  const ptr=[0,0,0,0];
+  const lastSegIx=[-1,-1,-1,-1]; d.layout.forEach((e,ix)=>{ if(e.type==='seg') lastSegIx[e.v]=ix; });
+  d.layout.forEach((e,ix)=>{
+    if(e.type==='raw'){ const m=e.raw.match(/^K:\s*([^\s%]+)/); if(m) for(let vi=0;vi<4;vi++) marks[vi].push({at:ptr[vi],key:parseKey(m[1])}); return; }
+    if(e.type!=='seg') return;
+    const vi=e.v, v=state.voices[vi]; if(!v) return;
+    let i=ptr[vi];
+    if(i>0 && v.tokens[i] && v.tokens[i].kind==='newline' && v.tokens[i].segBreak) i++;
+    for(; i<v.tokens.length; i++){
+      const tk=v.tokens[i];
+      if(tk.kind==='newline' && tk.segBreak && ix!==lastSegIx[vi]) break;
+      if(tk.kind==='raw'){ const m=tk.t.match(KEY_RE); if(m) marks[vi].push({at:i+1,key:parseKey(m[1])}); }
+    }
+    ptr[vi]=i;
+  });
+  return marks;
+}
+// key that applies at token index i of voice vi (before token i)
+function keyAt(vi,i,marks){
+  marks=marks||voiceKeyMarks(); let k=state.key;
+  for(const m of (marks[vi]||[])){ if(m.at<=i) k=m.key; else break; }
+  return k;
+}
+// after loading: pitches of notes behind a key change follow that key (the tokenizer only knew K: of the header)
+function recomputeMidi(){
+  const marks=voiceKeyMarks();
+  state.voices.forEach((v,vi)=>{ if(!marks[vi].length) return;
+    let mi=0, km=keyMap(state.key);
+    v.tokens.forEach((tk,i)=>{
+      while(mi<marks[vi].length && marks[vi][mi].at<=i){ km=keyMap(marks[vi][mi].key); mi++; }
+      if(tk.kind==='note'){ const md=noteMidi(tk.t,km.sig); if(md!=null) tk.midi=md; }
+    });
+  });
+}
+// key shown on the key button and the keyboard: the one at the insert point of the active voice
+let shownKey=null;
+function syncShownKey(force){
+  if(!state.doc) return;
+  const vi=state.voiceMode==='single'?0:state.activeVoice, v=AV();
+  const k=keyAt(vi, v? v.cursor : 0);
+  if(!force && sameKey(k,shownKey)) return;
+  shownKey={...k}; KM=keyMap(shownKey); setKeyBtn();
+  const sc=$('keysScroll'), top=sc.scrollTop; buildKeyboard(); sc.scrollTop=top;
+}
 function restStr(mult){ return 'z'+durSuffix(mult); }
 function lenSuffix(){ return durSuffix(LEN_Q[state.len]||1); }
 // insert position for music: never inside a text row (w: …) – step back to the end of the music row before it
@@ -839,7 +898,8 @@ function insertToken(tk){
 }
 function insertNote(midi, silent){
   const v=AV(); const dur=LEN_Q[state.len]||1;
-  const i=insertToken({t:noteStr(midi,dur),kind:'note',midi,dur});
+  const km=keyMap(keyAt(state.voiceMode==='single'?0:state.activeVoice, v.cursor));
+  const i=insertToken({t:noteStr(midi,dur,km),kind:'note',midi,dur});
   v.sel=i;
   if(!silent) playMidi(midi); render(true);
 }
@@ -866,16 +926,17 @@ function delAtCursor(){
   v.sel=-1; render(true);
 }
 // move a note's pitch by diatonic steps within the current scale
-function scalePitches(){
-  const arr=[]; for(let m=24;m<=96;m++){ const pc=((m%12)+12)%12; if(KM.map[pc].inScale) arr.push(m); }
+function scalePitches(km){
+  km=km||KM; const arr=[]; for(let m=24;m<=96;m++){ const pc=((m%12)+12)%12; if(km.map[pc].inScale) arr.push(m); }
   return arr;
 }
 function changePitch(vIdx, idx, step){
   const tk=state.voices[vIdx].tokens[idx]; if(!tk||tk.kind!=='note')return;
-  const sp=scalePitches();
+  const km=keyMap(keyAt(vIdx,idx));                     // key that applies at this note (key changes in the piece)
+  const sp=scalePitches(km);
   let ni=0, bd=1e9; sp.forEach((m,i)=>{const d=Math.abs(m-tk.midi); if(d<bd){bd=d;ni=i;}});
   const nm=sp[Math.max(0,Math.min(sp.length-1, ni+step))];
-  tk.midi=nm; tk.t=noteStr(nm, tk.dur||1);    // keep duration
+  tk.midi=nm; tk.t=noteStr(nm, tk.dur||1, km);    // keep duration
   playMidi(nm); render(true);
 }
 
@@ -967,6 +1028,50 @@ function scoreSpec(n){
   return '{'+parts.join(' ')+'}';
 }
 let rt=null, renderedText=null;   // renderedText: ABC the score on screen was drawn from
+/* abcjs bug (6.4.3): an inline [K:] is global in the parser. If voices are written as separate lines
+   (V:S … [K:Bm] …, then V:T …), the staff of a LATER voice starts its line already in the changed key –
+   wrong key signature at the line start, wrong notes before that voice's own [K:], and a repeat that
+   jumps back into such a line plays in the wrong key. Workaround: for drawing/playing only, each voice
+   line gets its own current key at the start ([K:Em]); the ABC text itself is not changed.
+   Returns the text to give abcjs and the insertions (positions in the original text). */
+function keyFixText(text){
+  const lines=text.split('\n'), ins=[], out=[];
+  let pos=0, inBody=false, g=null, def=null, cur=null; const vk={};
+  const norm=k=>(k||'').toLowerCase().replace(/\s+/g,'');
+  for(const line of lines){
+    let L=line, m;
+    if(!inBody){
+      if((m=line.match(/^K:\s*([^\s%\]]+)/))){ inBody=true; g=def=m[1]; }
+    } else if((m=line.match(/^V:\s*(\S+)/))){ cur=m[1];
+    } else if((m=line.match(/^K:\s*([^\s%\]]+)/))){ g=def=m[1]; for(const id in vk) vk[id]=g;   // K: line in the body: all voices
+    } else if(!/^\s*$/.test(line) && !/^%/.test(line) && !/^[A-Za-z]:/.test(line)){
+      let pre=0, id=cur; const pm=line.match(/^\[V:\s*([^\]\s]+)\]\s*/); if(pm){ id=pm[1]; cur=id; pre=pm[0].length; }
+      const own = vk[id]!==undefined? vk[id] : def;
+      if(own && norm(own)!==norm(g) && line.slice(pre).trim()){
+        const add='[K:'+own+']'; L=line.slice(0,pre)+add+line.slice(pre); ins.push({pos:pos+pre,len:add.length}); g=own;
+      }
+      vk[id]=own;
+      const re=/\[K:\s*([^\]\s]+)[^\]]*\]/g; let k; while((k=re.exec(line))){ vk[id]=k[1]; g=k[1]; }
+    }
+    out.push(L); pos+=line.length+1;
+  }
+  return {text:out.join('\n'), ins};
+}
+// character position in the text given to abcjs → position in the original text
+function unfixPos(r, ins){
+  let off=0;
+  for(const x of ins){ const rp=x.pos+off; if(r>=rp+x.len){ off+=x.len; continue; } if(r>=rp) return x.pos; break; }
+  return r-off;
+}
+function renderAbcFixed(target, text, opts){
+  const fx=keyFixText(text);
+  const arr=ABCJS.renderAbc(target, fx.text, opts);
+  if(fx.ins.length) (arr||[]).forEach(tune=>(tune.lines||[]).forEach(l=>(l.staff||[]).forEach(st=>(st.voices||[]).forEach(arr2=>arr2.forEach(e=>{
+    if(e.startChar>=0) e.startChar=unfixPos(e.startChar,fx.ins);
+    if(e.endChar>=0) e.endChar=unfixPos(e.endChar,fx.ins);
+  })))));
+  return arr;
+}
 function render(fromButtons){
   if(fromButtons){ $('abcTa').value=fullAbc(); }
   clearTimeout(rt);
@@ -974,7 +1079,7 @@ function render(fromButtons){
     if(markedText!==null && markedText!==$('abcTa').value) clearCodeMark();
     if(state.lyricMode){ try{ renderLyricLayer(true); }catch(e){ console.warn(e); } return; }   // lyrics layer has its own view
     try{
-      const arr=ABCJS.renderAbc('paper', $('abcTa').value, {
+      const arr=renderAbcFixed('paper', $('abcTa').value, {
         responsive:'resize', add_classes:true, dragging:!!state.dragOn, selectTypes:['note'],   // dragging only if switched on in the settings
         staffwidth: Math.max(240,$('resultWrap').clientWidth-24),
         visualTranspose: state.transpose||0,
@@ -1065,6 +1170,7 @@ function onNoteClick(abcElem, tn, classes, analysis, drag, ev){
 }
 function paintSelection(){
   updateBarStatus();                     // the insert point may have moved to another bar
+  syncShownKey();                        // … and into another key
   const paper=$('paper');
   paper.querySelectorAll('.sel-note').forEach(e=>e.classList.remove('sel-note'));
   const v=AV();
@@ -1201,7 +1307,7 @@ function renderLyricLayer(full){
   const paper=$('paper');
   let off=$('lyrOff'); if(!off){ off=document.createElement('div'); off.id='lyrOff'; off.style.cssText='position:absolute;left:-10000px;top:0;visibility:hidden'; document.body.appendChild(off); }
   off.style.width=paper.clientWidth+'px';
-  const arr=ABCJS.renderAbc(off, $('abcTa').value, {oneSvgPerLine:true, add_classes:true, responsive:'resize',
+  const arr=renderAbcFixed(off, $('abcTa').value, {oneSvgPerLine:true, add_classes:true, responsive:'resize',
     staffwidth: Math.max(240,$('resultWrap').clientWidth-24), visualTranspose: state.transpose||0});
   visualObj=arr&&arr[0];
   const divs=[...off.children], sysDivs=divs.filter(d=>d.querySelector('.abcjs-staff')), headDivs=divs.filter(d=>!d.querySelector('.abcjs-staff'));
@@ -1382,13 +1488,14 @@ function setVoiceMode(mode){
   if(mode===state.voiceMode) return;
   restructure(mode, state.voiceCount);
 }
-function keyLabel(){
-  const f=KEYS.find(([n,k])=>k.letter===state.key.letter&&k.acc===state.key.acc&&k.mode===state.key.mode);
-  return f?f[0]:'C-Dur';
+function keyLabel(k){
+  k=k||shownKey||state.key;
+  const f=KEYS.find(([n,x])=>x.letter===k.letter&&x.acc===k.acc&&x.mode===k.mode);
+  return f?f[0]:keyAbc(k);
 }
 // second line under the key name: "Do Major", "Si♭ Minor" …
 function keySolf(k){ return solf(k.letter,k.acc)+' '+(k.mode==='min'?'Minor':'Major'); }
-function setKeyBtn(){ $('keyBtn').innerHTML=keyLabel()+' ▾<span class="k2">'+keySolf(state.key)+'</span>'; }
+function setKeyBtn(){ const k=shownKey||state.key; $('keyBtn').innerHTML=keyLabel(k)+' ▾<span class="k2">'+keySolf(k)+'</span>'; }
 
 /* ================= microphone → notes (YIN, offline) ================= */
 let micState=null;
@@ -1419,7 +1526,7 @@ function micMedianF(arr){ const a=arr.slice().sort((x,y)=>x-y),m=a.length>>1; re
 // nearest note (semitone, as float pitch m); with "only notes of the key": nearest note of the scale
 function micSnap(m){
   if(!micCfg.scaleOnly) return Math.round(m);
-  const km=keyMap(state.key).map; let best=null, bd=1e9;
+  const km=KM.map; let best=null, bd=1e9;   // key at the insert point
   for(let n=Math.floor(m)-2;n<=Math.ceil(m)+2;n++){ if(!km[((n%12)+12)%12].inScale) continue; const d=Math.abs(n-m); if(d<bd){bd=d;best=n;} }
   return best==null? Math.round(m) : best;
 }
@@ -1502,6 +1609,28 @@ const progOf=vi=>INSTRUMENTS[instruments[state.voiceMode==='single'?0:vi]||'pian
 const synthOpts=()=>({soundFontUrl:SOUNDFONT_URL, soundFontVolumeMultiplier:SOUNDFONT_VOL});
 // Per-voice instrument for abcjs' synth without touching the ABC text: put a "%%MIDI program n"
 // element at the start of each voice in the parsed tune (the score is already drawn; only audio reads it).
+// Repeats: abcjs plays the second pass in whatever key was last set (e.g. a [K:] inside the repeated
+// part). For playback only: in front of :| the key of the matching |: is set again (abcjs copies the
+// repeated part after that, so pass 2 starts in that key), behind :| the key that applied there.
+function applyRepeatKeys(vo){
+  if(!vo||!vo.lines) return;
+  const cur=[], start=[];
+  const kel=c=>({el_type:'key',root:c.root,acc:c.acc,mode:c.mode,accidentals:JSON.parse(JSON.stringify(c.accidentals||[])),_repKey:true});
+  vo.lines.forEach(line=>{ if(!line.staff) return; let k=0;
+    line.staff.forEach(st=>(st.voices||[]).forEach(arr=>{
+      for(let j=arr.length-1;j>=0;j--) if(arr[j]&&arr[j]._repKey) arr.splice(j,1);
+      if(st.key){ cur[k]=st.key; if(!start[k]) start[k]=st.key; }
+      for(let j=0;j<arr.length;j++){ const e=arr[j];
+        if(e.el_type==='key'||e.el_type==='keySignature'){ cur[k]=e; continue; }
+        if(e.el_type!=='bar') continue;
+        const t=e.type||'', isEnd=/right_repeat|dbl_repeat/.test(t), isStart=/left_repeat|dbl_repeat|right_repeat/.test(t);
+        if(isEnd && start[k] && cur[k]){ arr.splice(j,0,kel(start[k])); j++; arr.splice(j+1,0,kel(cur[k])); j++; }
+        if(isStart) start[k]=cur[k];
+      }
+      k++;
+    }));
+  });
+}
 function applyInstruments(vo){
   if(!vo||!vo.lines) return;
   const line=vo.lines.find(l=>l.staff&&l.staff.length); if(!line) return;
@@ -1554,7 +1683,7 @@ async function setupPlayer(){
     playing=false; setPlayIcon(); clearHighlight();
     synthControl=new ABCJS.synth.SynthController();
     synthControl.load('#player', cursorControl, {displayPlay:true,displayProgress:false});
-    applyInstruments(visualObj);
+    applyInstruments(visualObj); applyRepeatKeys(visualObj);
     await synthControl.setTune(visualObj,false,synthOpts());
   }catch(e){ console.warn('setupPlayer',e); }
 }
@@ -1634,13 +1763,64 @@ function kcChoose(name){
 }
 function kcApply(){
   const k=keyByName(kcPick); if(!k) return;
-  state.key={...k}; KM=keyMap(state.key); setKeyBtn();
-  buildKeyboard(); scrollToRoot(); render(true); closeKeyCircle();
+  state.key={...k}; shownKey=null; KM=keyMap(state.key);
+  syncShownKey(true); scrollToRoot(); render(true); closeKeyCircle();
+}
+// token index where bar m of voice vi starts (in front of [K:]/[M:]/decorations/slur before its first note)
+function barStartTok(vi,m){
+  const v=state.voices[vi], list=barData[vi]||[];
+  if(m>=list.length){ return m===list.length && list.length? musicPos(v, v.tokens.length) : (list.length?-1:0); }
+  const sc=list[m].start;
+  let r=lastMap.find(x=>x.v===vi && x.start===sc) || lastMap.find(x=>x.v===vi && x.start>=sc);
+  if(!r) return -1;
+  let i=r.i;
+  while(i>0 && v.tokens[i-1].kind==='raw' && v.tokens[i-1].t!=='') i--;
+  return i;
+}
+// set the key from token idx on (replace a [K:] standing there, drop it if it changes nothing); returns index shift
+function setKeyTok(vi,idx,k,keepExisting){
+  const v=state.voices[vi];
+  let ex=-1; for(let j=idx;j<v.tokens.length && v.tokens[j].kind==='raw';j++){ if(KEY_RE.test(v.tokens[j].t)){ ex=j; break; } }
+  if(ex>=0 && keepExisting) return 0;
+  const before=keyAt(vi,idx);
+  if(sameKey(before,k)){
+    if(ex<0) return 0;
+    const nx=v.tokens[ex+1]; if(nx && !nx.sep && v.tokens[ex].sep) nx.sep=v.tokens[ex].sep;
+    v.tokens.splice(ex,1); return -1;                                  // change back to the same key: not needed
+  }
+  if(ex>=0){ v.tokens[ex].t='[K:'+keyAbc(k)+']'; return 0; }
+  const nx=v.tokens[idx], tok={t:'[K:'+keyAbc(k)+']',kind:'raw',sep:nx? (nx.sep||'') : ' '};
+  if(nx) nx.sep=' ';
+  v.tokens.splice(idx,0,tok); return 1;
+}
+// key change from the bar at the insert point – in all voices; only=true: next bar goes back to the previous key
+function kcApplyBar(only){
+  const k=keyByName(kcPick); if(!k) return;
+  syncFromText();
+  const c=currentBar(); if(!c) return;
+  const n=nActive(), plan=[];
+  for(let vi=0;vi<n;vi++){
+    const a=barStartTok(vi,c.m), b= only? barStartTok(vi,c.m+1) : -1;
+    plan.push({vi,a,b,prevB: b>=0? keyAt(vi,b) : null});
+  }
+  plan.forEach(p=>{
+    let shift=0;
+    if(p.a>=0) shift=setKeyTok(p.vi,p.a,k,false);
+    if(p.b>=0 && p.b>=p.a) setKeyTok(p.vi,p.b+shift,p.prevB,true);
+  });
+  const v=AV(); if(v.cursor>v.tokens.length) v.cursor=v.tokens.length;
+  recomputeMidi(); closeKeyCircle(); render(true);
 }
 function openKeyCircle(){
-  const cur=KEYS.find(x=>sameKey(x[1],state.key)); kcPick=cur?cur[0]:'C-Dur';
+  const k0=shownKey||state.key;
+  const cur=KEYS.find(x=>sameKey(x[1],k0)); kcPick=cur?cur[0]:'C-Dur';
+  const c=currentBar(), any=barData.some(l=>l.length);
+  $('kcBarAct').hidden=!(c && any);
+  if(c){ $('kcFrom').textContent=t('kc.from')+' '+(c.m+1); $('kcOnly').textContent=t('kc.only')+' '+(c.m+1); }
   $('kcOv').hidden=false; buildKeyCircle();
 }
+$('kcFrom').onclick=()=>kcApplyBar(false);
+$('kcOnly').onclick=()=>kcApplyBar(true);
 function closeKeyCircle(){ $('kcOv').hidden=true; }
 
 /* ================= popovers ================= */
@@ -1832,7 +2012,7 @@ function buildPrintHtml(withAutoPrint){
   try{
     // Lines as written in the ABC (like on screen). No 'wrap': it re-flowed the bars (one bar stretched
     // over a whole line) and repeated the voice names on every line. One SVG per line → clean page breaks.
-    ABCJS.renderAbc(tmp,$('abcTa').value,{staffwidth:680,
+    renderAbcFixed(tmp,$('abcTa').value,{staffwidth:680,
       oneSvgPerLine:true,scale:1,add_classes:true,visualTranspose:state.transpose||0});
     printBody=tmp.innerHTML;
   }catch(e){ printBody=''; }
@@ -1891,7 +2071,7 @@ $('btnMp3').onclick=async()=>{
   if(typeof lamejs==='undefined'){ alert('MP3-Encoder nicht geladen'); return; }
   try{
     const buf=new ABCJS.synth.CreateSynth();
-    applyInstruments(visualObj);
+    applyInstruments(visualObj); applyRepeatKeys(visualObj);
     await buf.init({visualObj,options:synthOpts()});
     await buf.prime();
     const abs=buf.audioBuffers;

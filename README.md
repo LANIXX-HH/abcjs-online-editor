@@ -41,7 +41,10 @@ Web-Version und App funktionieren gleich. Die App läuft komplett offline; die W
 Der gelbe Knopf unten zeigt die Tonart, z. B. **C-Dur / Do Major**. Antippen öffnet den Quintenzirkel:
 - außen die Vorzeichen als kleines Notensystem, Mitte Dur, innen Moll (jeweils Name und Solfège);
 - einmal antippen = Tonart wird unten groß angezeigt (Vorzeichen, Name, Anzahl ♯/♭);
-- nochmal antippen oder **Übernehmen** = Tonart setzen. Ges/Fis und es/dis sind geteilte Felder.
+- **Ganzes Stück** (oder die Tonart nochmal antippen) = Tonart des Stücks (`K:` im Kopf). Ges/Fis und es/dis sind geteilte Felder.
+- **Ab Takt n** = Tonartwechsel ab dem Takt an der Einfügemarke, in allen Stimmen (`[K:…]` am Taktanfang). Steht dort schon ein Wechsel, wird er ersetzt; wählt man die Tonart, die dort ohnehin gilt, wird der Wechsel entfernt.
+- **Nur Takt n** = wie „Ab Takt“, im nächsten Takt gilt wieder die vorherige Tonart.
+- Der gelbe Knopf zeigt immer die Tonart **an der Einfügemarke**; Klaviatur-Punkte, Schreibweise neuer Noten, Ziehen und „Nur Töne der Tonart“ beim Singen richten sich danach.
 
 ### Noten im Notenbild bearbeiten
 - **Note antippen:** wählt sie aus, setzt die Einfügemarke dahinter und spielt sie ab. Neue Noten werden an dieser Stelle eingefügt.
