@@ -448,7 +448,7 @@ const $=id=>document.getElementById(id);
 
 /* ================= i18n ================= */
 const I18N={
-  de:{'vs.voice':'Stimme','vs.name':'Name','vs.sound':'Klang an/aus','vs.add':'Stimme hinzufügen','vs.remove':'Stimme entfernen (Noten bleiben aufbewahrt)','m.instr.bright':'Helles Klavier','m.instr.epiano':'E-Piano','m.instr.honky':'Honky-Tonk-Klavier','m.instr.harpsi':'Cembalo','m.instr.celesta':'Celesta','m.instr.glock':'Glockenspiel','m.instr.musicbox':'Spieluhr','m.instr.vibes':'Vibraphon','m.instr.tubular':'Röhrenglocken','m.vol':'Lautstärke','m.vol.mute':'Stumm','m.vol.soft':'Leise','m.vol.normal':'Normal','m.vol.loud':'Laut','kc.all':'Ganzes Stück','kc.from':'Ab Takt','kc.only':'Nur Takt','b.savefile':'💾 Speichern','bar.label':'Takt','bar.quarters':'Viertel','m.font':'Schrift','m.font.std':'Standard','m.sound':'Klang','m.instr':'Instrument','m.instr.piano':'Klavier (Flügel)','m.instr.choir':'Chor („Aah“)','m.instr.organ':'Kirchenorgel','b.open':'📂 Datei öffnen','open.pick':'Welches Stück?','open.err':'Datei konnte nicht gelesen werden','m.help':'📖 Anleitung','m.helpTitle':'Anleitung','m.github':'Projekt auf GitHub','m.glory':'Zur Ehre Gottes geschaffen','m.edit':'Bearbeiten','m.drag':'Noten ziehen (Tonhöhe per Finger/Maus ändern)','kc.title':'Tonart wählen','kc.ok':'Übernehmen','kc.cancel':'Abbrechen','kc.acc0':'keine Vorzeichen','tb.lyrics':'Text','ly.add':'＋ Text','ly.free':'Freitext unter dem Stück','ly.addFree':'＋ Freitext','ly.notes':'Noten','ly.syl':'Silben','ly.under':'Text unter','ly.verse':'Zeile','ly.hint':'Silben mit - trennen, _ hält eine Silbe, * überspringt eine Note, | springt zum nächsten Takt','tb.menu':'☰ Menü','m.settings':'Einstellungen','m.song':'Lied-Info','m.title':'Titel','m.composer':'Komponist','m.meter':'Taktart','m.tempo':'Tempo (BPM)','m.unit':'Einheitslänge (L:)',
+  de:{'vs.parts':'Teilstimmen','vs.partsHint':'(Klang zusammen; Eingabe in die erste, die anderen im ABC-Code)','vs.voice':'Stimme','vs.name':'Name','vs.sound':'Klang an/aus','vs.add':'Stimme hinzufügen','vs.remove':'Stimme entfernen (Noten bleiben aufbewahrt)','m.instr.bright':'Helles Klavier','m.instr.epiano':'E-Piano','m.instr.honky':'Honky-Tonk-Klavier','m.instr.harpsi':'Cembalo','m.instr.celesta':'Celesta','m.instr.glock':'Glockenspiel','m.instr.musicbox':'Spieluhr','m.instr.vibes':'Vibraphon','m.instr.tubular':'Röhrenglocken','m.vol':'Lautstärke','m.vol.mute':'Stumm','m.vol.soft':'Leise','m.vol.normal':'Normal','m.vol.loud':'Laut','kc.all':'Ganzes Stück','kc.from':'Ab Takt','kc.only':'Nur Takt','b.savefile':'💾 Speichern','bar.label':'Takt','bar.quarters':'Viertel','m.font':'Schrift','m.font.std':'Standard','m.sound':'Klang','m.instr':'Instrument','m.instr.piano':'Klavier (Flügel)','m.instr.choir':'Chor („Aah“)','m.instr.organ':'Kirchenorgel','b.open':'📂 Datei öffnen','open.pick':'Welches Stück?','open.err':'Datei konnte nicht gelesen werden','m.help':'📖 Anleitung','m.helpTitle':'Anleitung','m.github':'Projekt auf GitHub','m.glory':'Zur Ehre Gottes geschaffen','m.edit':'Bearbeiten','m.drag':'Noten ziehen (Tonhöhe per Finger/Maus ändern)','kc.title':'Tonart wählen','kc.ok':'Übernehmen','kc.cancel':'Abbrechen','kc.acc0':'keine Vorzeichen','tb.lyrics':'Text','ly.add':'＋ Text','ly.free':'Freitext unter dem Stück','ly.addFree':'＋ Freitext','ly.notes':'Noten','ly.syl':'Silben','ly.under':'Text unter','ly.verse':'Zeile','ly.hint':'Silben mit - trennen, _ hält eine Silbe, * überspringt eine Note, | springt zum nächsten Takt','tb.menu':'☰ Menü','m.settings':'Einstellungen','m.song':'Lied-Info','m.title':'Titel','m.composer':'Komponist','m.meter':'Taktart','m.tempo':'Tempo (BPM)','m.unit':'Einheitslänge (L:)',
     'opt.none':'— Keine —','meter.44':'4/4 – Vier Viertel','meter.34':'3/4 – Walzer','meter.24':'2/4 – Marsch','meter.68':'6/8 – Jig','meter.C':'C – Common time',
     'unit.8':'1/8 – Achtel','unit.4':'1/4 – Viertel','unit.2':'1/2 – Halbe','unit.1':'1 – Ganze',
     'm.voices':'Stimmen','m.mode':'Modus','m.single':'Einstimmig','m.multi':'Mehrstimmig (SATB)','m.vcount':'Anzahl Stimmen',
@@ -463,7 +463,7 @@ const I18N={
     'sym.newline':'⏎ Neue Zeile','sym.repstart':'|: Wdh. auf','sym.repend':':| Wdh. zu',
     'len.whole':'𝅝 Ganze','len.half':'𝅗𝅥 Halbe','len.quarter':'♩ Viertel','len.eighth':'♪ Achtel','len.sixteenth':'𝅘𝅥𝅯 Sechzehntel',
     'v.voice':'Stimme','saved.empty':'Noch nichts gespeichert.'},
-  en:{'vs.voice':'Voice','vs.name':'Name','vs.sound':'Sound on/off','vs.add':'Add voice','vs.remove':'Remove voice (notes are kept)','m.instr.bright':'Bright piano','m.instr.epiano':'Electric piano','m.instr.honky':'Honky-tonk piano','m.instr.harpsi':'Harpsichord','m.instr.celesta':'Celesta','m.instr.glock':'Glockenspiel','m.instr.musicbox':'Music box','m.instr.vibes':'Vibraphone','m.instr.tubular':'Tubular bells','m.vol':'Volume','m.vol.mute':'Mute','m.vol.soft':'Soft','m.vol.normal':'Normal','m.vol.loud':'Loud','kc.all':'Whole piece','kc.from':'From bar','kc.only':'Only bar','b.savefile':'💾 Save','bar.label':'Bar','bar.quarters':'quarters','m.font':'Font','m.font.std':'Default','m.sound':'Sound','m.instr':'Instrument','m.instr.piano':'Grand piano','m.instr.choir':'Choir (“Aah”)','m.instr.organ':'Church organ','b.open':'📂 Open file','open.pick':'Which tune?','open.err':'Could not read the file','m.help':'📖 User guide','m.helpTitle':'User guide','m.github':'Project on GitHub','m.glory':'Created to the Glory of God','m.edit':'Editing','m.drag':'Drag notes (change pitch with finger/mouse)','kc.title':'Choose key','kc.ok':'Apply','kc.cancel':'Cancel','kc.acc0':'no accidentals','tb.lyrics':'Lyrics','ly.add':'＋ Lyrics','ly.free':'Free text below the tune','ly.addFree':'＋ Free text','ly.notes':'notes','ly.syl':'syllables','ly.under':'Text under','ly.verse':'Line','ly.hint':'Split syllables with -, _ holds a syllable, * skips a note, | jumps to the next bar','tb.menu':'☰ Menu','m.settings':'Settings','m.song':'Song info','m.title':'Title','m.composer':'Composer','m.meter':'Meter','m.tempo':'Tempo (BPM)','m.unit':'Unit length (L:)',
+  en:{'vs.parts':'Divided parts','vs.partsHint':'(sound together; input goes to the first, the others in the ABC code)','vs.voice':'Voice','vs.name':'Name','vs.sound':'Sound on/off','vs.add':'Add voice','vs.remove':'Remove voice (notes are kept)','m.instr.bright':'Bright piano','m.instr.epiano':'Electric piano','m.instr.honky':'Honky-tonk piano','m.instr.harpsi':'Harpsichord','m.instr.celesta':'Celesta','m.instr.glock':'Glockenspiel','m.instr.musicbox':'Music box','m.instr.vibes':'Vibraphone','m.instr.tubular':'Tubular bells','m.vol':'Volume','m.vol.mute':'Mute','m.vol.soft':'Soft','m.vol.normal':'Normal','m.vol.loud':'Loud','kc.all':'Whole piece','kc.from':'From bar','kc.only':'Only bar','b.savefile':'💾 Save','bar.label':'Bar','bar.quarters':'quarters','m.font':'Font','m.font.std':'Default','m.sound':'Sound','m.instr':'Instrument','m.instr.piano':'Grand piano','m.instr.choir':'Choir (“Aah”)','m.instr.organ':'Church organ','b.open':'📂 Open file','open.pick':'Which tune?','open.err':'Could not read the file','m.help':'📖 User guide','m.helpTitle':'User guide','m.github':'Project on GitHub','m.glory':'Created to the Glory of God','m.edit':'Editing','m.drag':'Drag notes (change pitch with finger/mouse)','kc.title':'Choose key','kc.ok':'Apply','kc.cancel':'Cancel','kc.acc0':'no accidentals','tb.lyrics':'Lyrics','ly.add':'＋ Lyrics','ly.free':'Free text below the tune','ly.addFree':'＋ Free text','ly.notes':'notes','ly.syl':'syllables','ly.under':'Text under','ly.verse':'Line','ly.hint':'Split syllables with -, _ holds a syllable, * skips a note, | jumps to the next bar','tb.menu':'☰ Menu','m.settings':'Settings','m.song':'Song info','m.title':'Title','m.composer':'Composer','m.meter':'Meter','m.tempo':'Tempo (BPM)','m.unit':'Unit length (L:)',
     'opt.none':'— None —','meter.44':'4/4 – Common','meter.34':'3/4 – Waltz','meter.24':'2/4 – March','meter.68':'6/8 – Jig','meter.C':'C – Common time',
     'unit.8':'1/8 – Eighth','unit.4':'1/4 – Quarter','unit.2':'1/2 – Half','unit.1':'1 – Whole',
     'm.voices':'Voices','m.mode':'Mode','m.single':'Single voice','m.multi':'Multi-voice (SATB)','m.vcount':'Number of voices',
@@ -478,7 +478,7 @@ const I18N={
     'sym.newline':'⏎ New line','sym.repstart':'|: Repeat start','sym.repend':':| Repeat end',
     'len.whole':'𝅝 Whole','len.half':'𝅗𝅥 Half','len.quarter':'♩ Quarter','len.eighth':'♪ Eighth','len.sixteenth':'𝅘𝅥𝅯 Sixteenth',
     'v.voice':'Voice','saved.empty':'Nothing saved yet.'},
-  ru:{'vs.voice':'Голос','vs.name':'Название','vs.sound':'Звук вкл/выкл','vs.add':'Добавить голос','vs.remove':'Убрать голос (ноты сохраняются)','m.instr.bright':'Яркое фортепиано','m.instr.epiano':'Электропиано','m.instr.honky':'Хонки-тонк','m.instr.harpsi':'Клавесин','m.instr.celesta':'Челеста','m.instr.glock':'Колокольчики','m.instr.musicbox':'Музыкальная шкатулка','m.instr.vibes':'Вибрафон','m.instr.tubular':'Колокола','m.vol':'Громкость','m.vol.mute':'Без звука','m.vol.soft':'Тихо','m.vol.normal':'Обычно','m.vol.loud':'Громко','kc.all':'Всё произведение','kc.from':'С такта','kc.only':'Только такт','b.savefile':'💾 Сохранить','bar.label':'Такт','bar.quarters':'четвертей','m.font':'Шрифт','m.font.std':'Стандарт','m.sound':'Звук','m.instr':'Инструмент','m.instr.piano':'Фортепиано','m.instr.choir':'Хор («А-а»)','m.instr.organ':'Церковный орган','b.open':'📂 Открыть файл','open.pick':'Какую мелодию?','open.err':'Не удалось прочитать файл','m.help':'📖 Инструкция','m.helpTitle':'Инструкция','m.github':'Проект на GitHub','m.glory':'Создано во Славу Божию','m.edit':'Редактирование','m.drag':'Перетаскивать ноты (менять высоту пальцем/мышью)','kc.title':'Выбор тональности','kc.ok':'Применить','kc.cancel':'Отмена','kc.acc0':'без знаков','tb.lyrics':'Текст','ly.add':'＋ Текст','ly.free':'Свободный текст под песней','ly.addFree':'＋ Свободный текст','ly.notes':'нот','ly.syl':'слогов','ly.under':'Текст под','ly.verse':'Строка','ly.hint':'Слоги через -, _ тянет слог, * пропускает ноту, | переход к следующему такту','tb.menu':'☰ Меню','m.settings':'Настройки','m.song':'О песне','m.title':'Название','m.composer':'Композитор','m.meter':'Размер','m.tempo':'Темп (BPM)','m.unit':'Базовая длит. (L:)',
+  ru:{'vs.parts':'Дивизи','vs.partsHint':'(звучат вместе; ввод в первую, остальные в коде ABC)','vs.voice':'Голос','vs.name':'Название','vs.sound':'Звук вкл/выкл','vs.add':'Добавить голос','vs.remove':'Убрать голос (ноты сохраняются)','m.instr.bright':'Яркое фортепиано','m.instr.epiano':'Электропиано','m.instr.honky':'Хонки-тонк','m.instr.harpsi':'Клавесин','m.instr.celesta':'Челеста','m.instr.glock':'Колокольчики','m.instr.musicbox':'Музыкальная шкатулка','m.instr.vibes':'Вибрафон','m.instr.tubular':'Колокола','m.vol':'Громкость','m.vol.mute':'Без звука','m.vol.soft':'Тихо','m.vol.normal':'Обычно','m.vol.loud':'Громко','kc.all':'Всё произведение','kc.from':'С такта','kc.only':'Только такт','b.savefile':'💾 Сохранить','bar.label':'Такт','bar.quarters':'четвертей','m.font':'Шрифт','m.font.std':'Стандарт','m.sound':'Звук','m.instr':'Инструмент','m.instr.piano':'Фортепиано','m.instr.choir':'Хор («А-а»)','m.instr.organ':'Церковный орган','b.open':'📂 Открыть файл','open.pick':'Какую мелодию?','open.err':'Не удалось прочитать файл','m.help':'📖 Инструкция','m.helpTitle':'Инструкция','m.github':'Проект на GitHub','m.glory':'Создано во Славу Божию','m.edit':'Редактирование','m.drag':'Перетаскивать ноты (менять высоту пальцем/мышью)','kc.title':'Выбор тональности','kc.ok':'Применить','kc.cancel':'Отмена','kc.acc0':'без знаков','tb.lyrics':'Текст','ly.add':'＋ Текст','ly.free':'Свободный текст под песней','ly.addFree':'＋ Свободный текст','ly.notes':'нот','ly.syl':'слогов','ly.under':'Текст под','ly.verse':'Строка','ly.hint':'Слоги через -, _ тянет слог, * пропускает ноту, | переход к следующему такту','tb.menu':'☰ Меню','m.settings':'Настройки','m.song':'О песне','m.title':'Название','m.composer':'Композитор','m.meter':'Размер','m.tempo':'Темп (BPM)','m.unit':'Базовая длит. (L:)',
     'opt.none':'— Нет —','meter.44':'4/4 – Четыре четверти','meter.34':'3/4 – Вальс','meter.24':'2/4 – Марш','meter.68':'6/8 – Джига','meter.C':'C – Common time',
     'unit.8':'1/8 – Восьмая','unit.4':'1/4 – Четверть','unit.2':'1/2 – Половинная','unit.1':'1 – Целая',
     'm.voices':'Голоса','m.mode':'Режим','m.single':'Один голос','m.multi':'Многоголосие (SATB)','m.vcount':'Число голосов',
@@ -661,8 +661,27 @@ function loadAbc(abc, opts){
     KM=keyMap(state.key);
     // ---- voices (max. 4 are editable; further voices stay as untouched text)
     state.voices=[0,1,2,3].map(i=>{ const v=newVoice(VOICE_DEFS[i]); v.id=null; v.name=''; v.clef='treble'; v.defEntry=null; v.rows=0; return v; });
+    // Groups: voices whose IDs differ only by a trailing number (S/S2, T1/T2, B/B2) form ONE voice of
+    // the editor: the first of them is the main voice (editable), the others are divided parts (divisi)
+    // that stay as untouched text but follow their group for sound on/off, instrument and volume.
+    const allIds=[]; lines.forEach(l=>{ const m=l.match(/^\[?V:\s*([^\]\s]+)/); if(m && !allIds.includes(m[1])) allIds.push(m[1]); });
+    const gkey=id=>id.replace(/\d+$/,'')||id;
+    // main voice of a group: the ID without number if there is one (S for S/S2), else the first (T1 for T1/T2);
+    // groups in the order of their main voices
+    const mains=[]; allIds.forEach(id=>{ const k=gkey(id); if(mains.some(x=>gkey(x)===k)) return;
+      mains.push(allIds.includes(k)? k : id); });
+    mains.sort((a,b)=>allIds.indexOf(a)-allIds.indexOf(b));
+    const editable=mains.slice(0,4);
+    state.groupOfId={}; state.extraOf=[[],[],[],[]];
+    allIds.forEach((id,ix)=>{
+      let g=editable.indexOf(id);
+      if(g<0) g=editable.findIndex(x=>gkey(x)===gkey(id));
+      if(g<0){ for(let j=ix-1;j>=0;j--){ const e=editable.indexOf(allIds[j]); if(e>=0){ g=e; break; } } }   // else: the voice before it
+      state.groupOfId[id]=g;
+      if(g>=0 && editable[g]!==id) state.extraOf[g].push(id);
+    });
     const ids=[];
-    const vIndex=id=>{ let k=ids.indexOf(id); if(k<0){ if(ids.length>=4) return -1; ids.push(id); k=ids.length-1; state.voices[k].id=id; } return k; };
+    const vIndex=id=>{ let k=ids.indexOf(id); if(k<0){ if(!editable.includes(id) || ids.length>=4) return -1; ids.push(id); k=ids.length-1; state.voices[k].id=id; } return k; };
     const applyDef=(vi,e)=>{ const v=state.voices[vi]; if(v.defEntry) return; v.defEntry=e;
       const rest=e.raw.replace(/^\[?V:\s*\S+/,''); const cl=vAttr(rest,'clef'), nm=vAttr(rest,'name');
       if(cl) v.clef=cl; if(nm) v.name=nm; };
@@ -670,7 +689,7 @@ function loadAbc(abc, opts){
     // ---- body: layout of lines + rows per voice
     const layout=[]; const body=lines.slice(headEnd);
     const multiDoc = ids.length>0 || body.some(l=>/^V:|^\[V:/.test(l));
-    let cur = multiDoc? -1 : 0;           // -1: no voice yet, -2: unmanaged voice (>4)
+    let cur = multiDoc? -1 : 0, curX=null;   // -1: no voice yet, -2: unmanaged voice (divisi part / >4); curX its id
     const addRow=(vi,text,prefix,isLine)=>{
       const v=state.voices[vi], last=layout[layout.length-1];
       const newSeg=!(last && last.type==='seg' && last.v===vi && prefix==='');
@@ -690,14 +709,14 @@ function loadAbc(abc, opts){
         layout.push({type:'raw', raw:(j<body.length && !/^X:/.test(body[j]))? '%' : line}); continue;
       }
       if(/^%/.test(line)){ layout.push({type:'raw',raw:line}); continue; }
-      if((m=line.match(/^V:\s*(\S+)/))){ const vi=vIndex(m[1]); const e={type:'vline',v:vi,raw:line}; layout.push(e);
-        if(vi>=0){ applyDef(vi,e); cur=vi; } else cur=-2; continue; }
+      if((m=line.match(/^V:\s*(\S+)/))){ const vi=vIndex(m[1]); const e={type:'vline',v:vi,raw:line,xid:vi<0?m[1]:null}; layout.push(e);
+        if(vi>=0){ applyDef(vi,e); cur=vi; } else { cur=-2; curX=m[1]; } continue; }
       if((m=line.match(/^\[V:\s*(\S+?)\]/))){ const vi=vIndex(m[1]);
-        if(vi<0){ layout.push({type:'raw',raw:line}); cur=-2; continue; }
+        if(vi<0){ layout.push({type:'raw',raw:line,xid:m[1]}); cur=-2; curX=m[1]; continue; }
         cur=vi; addRow(vi,line.slice(m[0].length),m[0],false); continue; }
-      if(/^w:/.test(line)){ if(cur>=0) addRow(cur,line,'',true); else layout.push({type:'raw',raw:line}); continue; }
+      if(/^w:/.test(line)){ if(cur>=0) addRow(cur,line,'',true); else layout.push({type:'raw',raw:line,xid:cur===-2?curX:null}); continue; }
       if(/^[A-Za-z]:/.test(line)){ layout.push({type:'raw',raw:line}); continue; }
-      if(cur>=0) addRow(cur,line,'',false); else layout.push({type:'raw',raw:line});
+      if(cur>=0) addRow(cur,line,'',false); else layout.push({type:'raw',raw:line,xid:cur===-2?curX:null});
     }
     // ---- voice mode
     const nDecl=ids.length;
@@ -1034,7 +1053,31 @@ function fullAbc(){
   return out;
 }
 // staff bundling: braces group the choir, parens share a staff
-function scoreSpec(n){
+// order in which abcjs numbers the voices (tracks, staff voices): as in %%score, else as declared
+function abcVoiceIds(){
+  const d=state.doc; if(!d) return [];
+  const sc=d.head.find(e=>e.k==='score');
+  if(sc){ const t=sc.raw.replace(/^%%(score|staves)\s*/,'').split(/[\s()\[\]{}|]+/).filter(Boolean); if(t.length) return t; }
+  const out=[]; const add=id=>{ if(id && !out.includes(id)) out.push(id); };
+  d.head.forEach(e=>{ const m=e.raw.match(/^V:\s*(\S+)/); if(m) add(m[1]); });
+  d.layout.forEach(e=>{ const m=(e.raw||'').match(/^\[?V:\s*([^\]\s]+)/); if(m) add(m[1]); else if(e.type==='seg'){ const v=state.voices[e.v]; if(v) add(v.id); } });
+  return out;
+}
+// editor voice (group 0..3) of abcjs voice number k; -1 = none. Without groups: k itself (as before)
+function groupOfK(k){
+  const ids=abcVoiceIds(), id=ids[k];
+  if(id!=null && state.groupOfId && state.groupOfId[id]!=null) return state.groupOfId[id];
+  return k;
+}
+// extra (divisi) voices of a group go right after their main voice in %%score
+function withExtras(spec){
+  (state.extraOf||[]).forEach((xs,i)=>{ const v=state.voices[i]; if(!xs || !xs.length || !v || !v.id) return;
+    const esc=v.id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    spec=spec.replace(new RegExp('(^|[\\s({\\[|])'+esc+'(?=$|[\\s)}\\]|])'), '$1'+v.id+' '+xs.join(' ')); });
+  return spec;
+}
+function scoreSpec(n){ return withExtras(scoreSpecMain(n)); }
+function scoreSpecMain(n){
   const id=i=>state.voices[i].id||VOICE_DEFS[i].id;
   if(state.grouping==='single'){ const a=[]; for(let i=0;i<n;i++)a.push(id(i)); return '{'+a.join(' ')+'}'; }
   if(state.grouping==='sa'){ // 1+2 on one staff, rest single
@@ -1232,6 +1275,12 @@ function computeBars(){
     }));
   });
   barData.forEach(list=>{ if(list.open && list.open.dur>0) list.push(list.open); delete list.open; });
+  // abcjs numbering → editor voices (main voices only; divisi parts are not compared)
+  const ids=abcVoiceIds();
+  if(ids.length && state.voices.some(v=>v.id)){
+    const byEd=[]; ids.forEach((id,k)=>{ const vi=state.voices.findIndex(v=>v.id===id); if(vi>=0 && vi<nActive()) byEd[vi]=barData[k]||[]; });
+    if(byEd.length) barData=[...byEd].map(x=>x||[]);
+  }
 }
 const FRAC={0.25:'¼',0.5:'½',0.75:'¾',0.125:'⅛',0.375:'⅜',0.625:'⅝',0.875:'⅞'};
 function fmtQ(q){
@@ -1445,6 +1494,7 @@ function openVoiceSheet(vi){
   h+=vsRow(t('m.instr'),'<select id="vsInstr">'+Object.keys(INSTRUMENTS).map(k=>opt(k,t('m.instr.'+k),instruments[vi])).join('')+'</select>');
   if(multi) h+=vsRow(t('m.vol'),'<select id="vsVol">'+['soft','normal','loud'].map(k=>opt(k,t('m.vol.'+k),volumes[vi])).join('')+'</select>');
   h+=vsRow(t('m.range'),'<select id="vsMic">'+['auto','low','mid','high'].map(k=>opt(k,t('m.range.'+k),micRanges[vi])).join('')+'</select>');
+  const xs=(state.extraOf||[])[vi]||[]; if(multi && xs.length) h+=vsRow(t('vs.parts'),'<div style="font-size:14px">'+escHtml([v.id].concat(xs).join(' · '))+' <span style="opacity:.6">'+t('vs.partsHint')+'</span></div>');
   if(multi && vi===state.voiceCount-1) h+='<button class="vs-del" id="vsDel">'+t('vs.remove')+'</button>';
   $('vsBody').innerHTML=h;
   if(multi){ $('vsName').value=v.name||def.name;
@@ -1524,10 +1574,13 @@ function restructure(mode,count){
   const src=[0,1,2,3].map(vi=> vi<nOld ? state.voices[vi] : (state.stash[vi]||state.voices[vi]));
   const used=new Set();
   const ids=src.map((v,vi)=>{ let id=v.id||VOICE_DEFS[vi].id; if(used.has(id)) id=VOICE_DEFS[vi].id; used.add(id); return id; });
-  const lines=emitHead({skipV:true,skipScore:true,skipK:true});
+  const xOf=id=>state.groupOfId? state.groupOfId[id] : -1;
+  const lines=emitHead({skipV:true,skipScore:true,skipK:true}).filter(l=>{ const m=l.match(/^V:\s*(\S+)/); if(!m) return true;
+    const g=xOf(m[1]); if(g!=null && g>=nNew){ state.stashX=state.stashX||[]; (state.stashX[g]=state.stashX[g]||[]).unshift(l); return false; } return true; });
   if(mode==='multi'){
     const keep=state.grouping; for(let vi=0;vi<4;vi++) state.voices[vi].id=ids[vi];
-    lines.push('%%score '+scoreSpec(nNew)); state.grouping=keep;
+    const keepX=state.extraOf; state.extraOf=(keepX||[]).map((xs,g)=>g<nNew? [...new Set(xs.concat(((state.stashX||[])[g]||[]).map(l=>(l.match(/^\[?V:\s*([^\]\s]+)/)||[])[1]).filter(Boolean)))] : []);
+    lines.push('%%score '+scoreSpec(nNew)); state.grouping=keep; state.extraOf=keepX;
   }
   const kE=state.doc.head.find(e=>e.k==='K');
   let k = kE? kLine(kE.raw) : 'K:'+keyAbc(state.key);
@@ -1539,7 +1592,13 @@ function restructure(mode,count){
     if(mode==='multi') lines.push('V:'+ids[vi]+' clef='+(v.clef||VOICE_DEFS[vi].clef)+' name="'+(v.name||VOICE_DEFS[vi].name).replace(/"/g,'')+'"');
     const txt=voiceText(v); if(txt) lines.push(txt);
   }
-  state.doc.layout.forEach(e=>{ if(e.type==='raw' && /^(W:|%)/.test(e.raw)) lines.push(e.raw); });
+  // divisi parts (S2, T2 …): kept with their group; those of a removed voice are kept aside like its notes
+  state.stashX=state.stashX||[];
+  const xLines=[]; state.doc.layout.forEach(e=>{ if(e.xid!=null){ const g=state.groupOfId? state.groupOfId[e.xid] : -1;
+    if(g>=nNew){ (state.stashX[g]=state.stashX[g]||[]).push(e.raw); } else xLines.push(e.raw); } });
+  for(let g=1; g<nNew; g++){ if(state.stashX[g]){ xLines.push(...state.stashX[g]); delete state.stashX[g]; } }
+  lines.push(...xLines);
+  state.doc.layout.forEach(e=>{ if(e.type==='raw' && e.xid==null && /^(W:|%)/.test(e.raw)) lines.push(e.raw); });
   // stash voices that are switched off
   for(let vi=nNew; vi<4; vi++){ if(src[vi] && src[vi].tokens.length) state.stash[vi]=src[vi]; }
   for(let vi=1; vi<nNew; vi++) delete state.stash[vi];
@@ -1691,7 +1750,8 @@ const synthOpts=()=>({soundFontUrl:SOUNDFONT_URL, soundFontVolumeMultiplier:SOUN
   // abcjs hands over the notes per track (= voice) before making the sound: scale or drop them
   sequenceCallback:tracks=>{
     if(state.voiceMode==='single') return;
-    tracks.forEach((tr,ti)=>{ const f= voiceOn[ti]===false? 0 : VOLUMES[volumes[ti]||'normal']; if(f===1||f==null) return;
+    tracks.forEach((tr,ti)=>{ const g=groupOfK(ti); if(g<0) return;
+      const f= voiceOn[g]===false? 0 : VOLUMES[volumes[g]||'normal']; if(f===1||f==null) return;
       if(f===0){ tr.length=0; return; }
       tr.forEach(n=>{ n.volume=Math.max(1,Math.min(127,Math.round(n.volume*f))); }); });
   }});
@@ -1725,7 +1785,7 @@ function applyInstruments(vo){
   let k=0;
   line.staff.forEach(st=>(st.voices||[]).forEach(arr=>{
     for(let j=arr.length-1;j>=0;j--) if(arr[j]&&arr[j]._instr) arr.splice(j,1);   // replace ours from a previous call
-    arr.unshift({el_type:'midi',cmd:'program',params:[progOf(k)],_instr:true});
+    const g=groupOfK(k); arr.unshift({el_type:'midi',cmd:'program',params:[progOf(g<0?k:g)],_instr:true});
     k++;
   }));
 }

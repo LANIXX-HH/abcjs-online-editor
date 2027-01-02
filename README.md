@@ -70,6 +70,7 @@ Die Leiste über dem Notenbild zeigt die Stimmen:
 - **＋** = Stimme hinzufügen (bis 4). **⚙** = Bündelung der Systeme (jede einzeln · paarweise 1+2, 3+4 · 1+2 zusammen).
 - Entfernte Stimmen behalten ihre Noten, solange das Lied offen ist; mit ＋ kommen sie zurück. Vor dem Speichern wieder hinzufügen, sonst fehlen sie in der Datei.
 - Eine Stimme = einstimmig. Die Klaviatur zeigt pro Stimme den passenden Tonumfang.
+- **Geteilte Stimmen (divisi):** Stimmen, deren ID sich nur durch eine Zahl unterscheidet (`S`/`S2`, `T`/`T2`, `B`/`B2`, `T1`/`T2`), gehören zu **einer** Stimme der Leiste. Klang an/aus, Instrument und Lautstärke gelten für die ganze Gruppe; eingegeben wird in die erste (`T`), die Teilstimme (`T2`) bearbeitet man im ABC-Code. Das Stimmen-Menü zeigt die Teilstimmen an.
 
 **Takt-Prüfung** (nur im Editor, nie im Druck/Export):
 - Über dem Notenbild steht für den Takt an der Einfügemarke die Länge jeder Stimme in Vierteln, z. B. *Takt 7 · Sopran 6 · Alt 6 · Tenor 5½ (−½) · Bass 6*. Die längste Stimme ist der Maßstab; kürzere Stimmen sind rot.
