@@ -1077,6 +1077,17 @@ function withExtras(spec){
   return spec;
 }
 function scoreSpec(n){ return withExtras(scoreSpecMain(n)); }
+// note colours by group: abcjs numbers the voices by position (abcjs-v0 … v6); with divisi parts
+// (S S2 A T T2 B B2) that would colour S2 like the alto. These rules (after the fixed ones) follow the group.
+function updateVoiceColorCss(){
+  let el=document.getElementById('voiceColorCss');
+  if(!el){ el=document.createElement('style'); el.id='voiceColorCss'; document.head.appendChild(el); }
+  const n=Math.max(4, abcVoiceIds().length), rules=[];
+  for(let k=0;k<n;k++){ const g=groupOfK(k); if(g<0||g>3) continue;
+    const sel='#paper.multi svg :is(.abcjs-note,.abcjs-rest,.abcjs-beam-elem).abcjs-v'+k;
+    rules.push(sel+','+sel+' path{fill:var(--vc'+g+');stroke:var(--vc'+g+')}'); }
+  el.textContent=rules.join('\n');
+}
 function scoreSpecMain(n){
   const id=i=>state.voices[i].id||VOICE_DEFS[i].id;
   if(state.grouping==='single'){ const a=[]; for(let i=0;i<n;i++)a.push(id(i)); return '{'+a.join(' ')+'}'; }
@@ -1147,7 +1158,7 @@ function render(fromButtons){
       });
       visualObj=arr&&arr[0]; renderedText=$('abcTa').value;
       $('paper').classList.toggle('multi', state.voiceMode==='multi');
-      computeBars();
+      computeBars(); updateVoiceColorCss();
       paintSelection();
       setupPlayer();
     }catch(e){ console.warn(e); }
