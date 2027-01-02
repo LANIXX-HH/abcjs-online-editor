@@ -62,14 +62,14 @@ Der gelbe Knopf unten zeigt die Tonart, z. B. **C-Dur / Do Major**. Antippen öf
 - Zwischen zwei Nachbartönen springt die Erkennung nicht hin und her: ein Ton bleibt, bis die Stimme deutlich beim nächsten ist.
 - Tipp: Töne klar absetzen, ruhige Umgebung.
 
-## Mehrere Stimmen
+## Stimmen
 
-Im Menü unter **Stimmen**:
-- **Modus:** Einstimmig oder Mehrstimmig (SATB), **Anzahl** 2–4 Stimmen.
-- **Bündelung der Systeme:** jede Stimme einzeln · paarweise (1+2, 3+4) · 1+2 zusammen, Rest einzeln.
-- Pro Stimme **Name** und **Notenschlüssel**.
-
-Über dem Notenbild erscheinen dann Stimmen-Tabs; der gewählte Tab bestimmt, in welche Stimme eingegeben wird. Die Klaviatur zeigt pro Stimme den passenden Tonumfang.
+Die Leiste über dem Notenbild zeigt die Stimmen:
+- **Stimme antippen** = in diese Stimme eingeben. **Die aktive Stimme (▾) nochmal antippen** = ihr Menü: Name, Notenschlüssel, Instrument, Lautstärke, Mikrofon-Stimmlage; bei der letzten Stimme „Stimme entfernen“.
+- **🔈 / 🔇** neben jeder Stimme = Klang an/aus beim Abspielen und im MP3. Die Noten bleiben im Notenbild, im Code und im Druck.
+- **＋** = Stimme hinzufügen (bis 4). **⚙** = Bündelung der Systeme (jede einzeln · paarweise 1+2, 3+4 · 1+2 zusammen).
+- Entfernte Stimmen behalten ihre Noten, solange das Lied offen ist; mit ＋ kommen sie zurück. Vor dem Speichern wieder hinzufügen, sonst fehlen sie in der Datei.
+- Eine Stimme = einstimmig. Die Klaviatur zeigt pro Stimme den passenden Tonumfang.
 
 **Takt-Prüfung** (nur im Editor, nie im Druck/Export):
 - Über dem Notenbild steht für den Takt an der Einfügemarke die Länge jeder Stimme in Vierteln, z. B. *Takt 7 · Sopran 6 · Alt 6 · Tenor 5½ (−½) · Bass 6*. Die längste Stimme ist der Maßstab; kürzere Stimmen sind rot.
@@ -104,11 +104,10 @@ Erneut **Text** antippen kehrt zur Noteneingabe zurück.
 | Bereich | Inhalt |
 |---|---|
 | **Lied-Info** | Titel, Komponist, Taktart, Tempo, Einheitslänge – Taktart/Tempo/Einheitslänge auch „— Keine —“ |
-| **Stimmen** | Ein-/Mehrstimmig, Anzahl, Bündelung, Name und Schlüssel je Stimme |
 | **Bearbeiten** | Noten ziehen ein/aus |
-| **Mikrofon** | Stimmlage, Empfindlichkeit, Reaktion, Glättung, nur Töne der Tonart, Stimmung ausgleichen, Rauschunterdrückung |
-| **Klang** | Pro Stimme **Instrument** – Klavier (Flügel), helles Klavier, E-Piano, Honky-Tonk, Cembalo, Celesta, Glockenspiel, Spieluhr, Vibraphon, Röhrenglocken, Chor („Aah“), Kirchenorgel – und **Lautstärke** (Stumm, Leise, Normal, Laut), um eine Stimme zum Üben hervorzuheben. Gilt für Abspielen und MP3, auf diesem Gerät; der ABC-Code bleibt unverändert. Chor/Orgel: die obersten Klaviertasten bleiben stumm |
-| **Darstellung** | Notenschlüssel (einstimmig), **Schrift** für Titel, Liedtext und Texte im Notenbild (Standard, EB Garamond, Lora, Merriweather, Roboto, Lato, Nunito, Dancing Script, Caveat, Kirchenslawisch „Ponomar“) – gilt auch für Druck und ABC-Code, Transponieren – ändert nur die Anzeige und den Druck, nicht die Noten |
+| **Mikrofon** | Empfindlichkeit, Reaktion, Glättung, nur Töne der Tonart, Stimmung ausgleichen, Rauschunterdrückung |
+| **Klang** | Instrument, Lautstärke, Klang an/aus: pro Stimme über die Stimmen-Leiste (siehe *Stimmen*). 12 Instrumente: Klaviere, Glocken, Chor, Kirchenorgel |
+| **Darstellung** | **Schrift** für Titel, Liedtext und Texte im Notenbild (Standard, EB Garamond, Lora, Merriweather, Roboto, Lato, Nunito, Dancing Script, Caveat, Kirchenslawisch „Ponomar“) – gilt auch für Druck und ABC-Code, Transponieren – ändert nur die Anzeige und den Druck, nicht die Noten |
 | **Export** | siehe unten |
 | **Vorlagen** | C-Dur Tonleiter, Hänschen Klein, Walzer, SATB-Beispiel |
 | **Gespeicherte Lieder** | eigenes Lied speichern, laden, löschen (im Browser bzw. in der App) |
