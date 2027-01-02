@@ -85,6 +85,18 @@ jobs:
           done
           rm -rf sf
 
+      - name: Signing key (fixed, from repo secrets)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/abc-editor.jks"
+            echo "ABC_KEYSTORE=$RUNNER_TEMP/abc-editor.jks" >> "$GITHUB_ENV"
+            echo "Signing with the fixed key from the repo secrets"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_B64 secret: APK is signed with a random debug key, updating an installed app will fail"
+          fi
+
       - name: Build debug APK
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -92,6 +104,11 @@ jobs:
 
       - name: Assemble
         working-directory: android
+        env:
+          ABC_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ABC_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ABC_VERSION_CODE: ${{ github.run_number }}
+          ABC_VERSION_NAME: ${{ github.event.inputs.version || github.ref_name }}
         run: gradle assembleDebug --no-daemon
 
       - name: Upload APK (build artifact)

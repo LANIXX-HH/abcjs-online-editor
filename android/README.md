@@ -38,4 +38,12 @@ Die App hat **keine eigene Kopie** des Editors. Der Build nimmt immer die `index
 - WebView lädt `file:///android_asset/index.html`.
 - Der Build lädt `abcjs`, `lamejs` (MP3) und die Klänge (12 Instrumente, für die App auf Mono 64 kbit/s verkleinert) und die Schriften herunter, legt sie in die App-Assets und biegt die Web-Adressen auf die lokalen Dateien um.
 - Berechtigungen: `RECORD_AUDIO` und `MODIFY_AUDIO_SETTINGS` (Mikrofon), Speichern über `localStorage`.
-- Die APK ist mit dem Debug-Schlüssel signiert; für den Play Store wäre ein eigener Release-Schlüssel nötig.
+- **Signierschlüssel:** Updates über eine installierte App gehen nur, wenn jede APK mit *demselben* Schlüssel signiert ist. Der Schlüssel liegt als Repo-Secret (`ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`). Fehlt er, signiert der Build mit einem zufälligen Schlüssel (Warnung im Build-Log) – dann muss man die App vor dem Installieren deinstallieren.
+  Einmalig einrichten (Terminal, im Repo-Ordner):
+  ```
+  keytool -genkeypair -keystore abc-editor.jks -alias abceditor -keyalg RSA -keysize 2048 -validity 20000 -dname "CN=ABC Editor"
+  base64 -i abc-editor.jks | gh secret set ANDROID_KEYSTORE_B64
+  gh secret set ANDROID_KEYSTORE_PASSWORD
+  gh secret set ANDROID_KEY_ALIAS --body abceditor
+  ```
+  `abc-editor.jks` und das Passwort sicher aufbewahren: Ohne diesen Schlüssel sind keine Updates mehr möglich.
